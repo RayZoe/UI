@@ -245,7 +245,7 @@
         .lineage-flow {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 8px;
         }
 
         .lineage-level {
@@ -276,7 +276,6 @@
             font-size: 12px;
             cursor: pointer;
             transition: all 0.3s ease;
-            position: relative;
         }
 
         .lineage-node:hover {
@@ -310,22 +309,6 @@
             color: #6c757d;
             font-size: 12px;
             margin: 4px 0;
-        }
-
-        .dependency-arrow {
-            position: absolute;
-            top: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #3498db;
-            font-size: 10px;
-        }
-
-        .dependency-line {
-            position: absolute;
-            background: #3498db;
-            height: 1px;
-            pointer-events: none;
         }
 
         .canvas-panel {
@@ -421,7 +404,7 @@
             font-size: 13px;
         }
 
-        .config-input, .config-select, .config-date {
+        .config-input, .config-select {
             flex: 1;
             padding: 6px 10px;
             border: 1px solid #ddd;
@@ -531,69 +514,13 @@
         .hidden {
             display: none;
         }
-
-        /* 血缘关系图样式 */
-        .lineage-graph {
-            position: relative;
-            min-height: 200px;
-        }
-
-        .graph-node {
-            position: absolute;
-            padding: 8px 12px;
-            background: white;
-            border: 1px solid #e9ecef;
-            border-radius: 4px;
-            font-size: 11px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-align: center;
-            min-width: 100px;
-        }
-
-        .graph-node:hover {
-            border-color: #3498db;
-            background: #f0f8ff;
-        }
-
-        .graph-node.selected {
-            border-color: #27ae60;
-            background: #f0fff4;
-            font-weight: 600;
-        }
-
-        .graph-node.target {
-            border-color: #e74c3c;
-            background: #fff0f0;
-            font-weight: 600;
-        }
-
-        .graph-arrow {
-            position: absolute;
-            background: #3498db;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .graph-arrow::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 0;
-            border-left: 4px solid transparent;
-            border-right: 4px solid transparent;
-            border-top: 6px solid #3498db;
-            bottom: -3px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
     </style>
 </head>
 <body>
     <div class="container">
         <div id="bundleListView">
             <div class="header">
-                <h1>Workflow Bundles</h1>
+                <h1>Operation Tool</h1>
                 <div class="action-buttons">
                     <button class="btn btn-primary" onclick="showEditor()">
                         Create New Bundle
@@ -656,7 +583,7 @@
     </div>
 
     <script>
-        // 血缘数据 - 包含更复杂的依赖关系
+        // 简化的血缘数据 - 只使用您提供的例子
         const lineageData = {
             "report1": {
                 type: "tableau",
@@ -665,46 +592,31 @@
             },
             "xxxx1_1.py": {
                 type: "python",
-                upstream: ["data_source_1", "config_file_1"],
+                upstream: [],
                 description: "Data transformation script 1.1"
             },
             "xxxx1_2.py": {
                 type: "python", 
-                upstream: ["data_source_2", "config_file_1"],
+                upstream: [],
                 description: "Data transformation script 1.2"
             },
             "xxxx_spark_job_1_1": {
                 type: "spark",
-                upstream: ["xxxx1_1.py", "xxxx1_2.py"],
+                upstream: [],
                 description: "Spark processing job 1.1"
             },
             "xxxx_spark_job_1_2": {
                 type: "spark",
-                upstream: ["xxxx1_1.py", "xxxx1_2.py"],
+                upstream: [],
                 description: "Spark processing job 1.2"
-            },
-            "data_source_1": {
-                type: "database",
-                upstream: [],
-                description: "Raw customer data table 1"
-            },
-            "data_source_2": {
-                type: "database",
-                upstream: [],
-                description: "Raw customer data table 2"
-            },
-            "config_file_1": {
-                type: "config",
-                upstream: [],
-                description: "Configuration file"
             }
         };
 
         const parameterTypes = {
             "date": {
                 label: "Date",
-                values: [],
-                type: "date"
+                values: ["2024-01-15", "2024-01-16", "2024-01-17", "2024-01-18"],
+                type: "select"
             },
             "execution_host": {
                 label: "Execution Host",
@@ -810,15 +722,40 @@
             }
 
             if (lineageData[searchTerm]) {
+                const node = lineageData[searchTerm];
+                
                 resultsContainer.innerHTML = `
                     <div class="lineage-visualization">
                         <div class="lineage-title">Lineage for: ${searchTerm}</div>
-                        <div class="lineage-graph" id="lineageGraph">
-                            <!-- Graph will be rendered by JavaScript -->
+                        <div class="lineage-flow">
+                            ${node.upstream.length > 0 ? `
+                                <div class="lineage-level">
+                                    <div class="level-label">Upstream</div>
+                                    <div class="level-nodes">
+                                        ${node.upstream.map(upNode => `
+                                            <div class="lineage-node" onclick="selectNode('${upNode}')">
+                                                ${upNode}
+                                                <span class="node-type">${lineageData[upNode]?.type}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <div class="flow-arrow">↓</div>
+                            ` : ''}
+                            
+                            <div class="lineage-level">
+                                <div class="level-label">Target</div>
+                                <div class="level-nodes">
+                                    <div class="lineage-node target" onclick="selectNode('${searchTerm}')">
+                                        ${searchTerm}
+                                        <span class="node-type">${node.type}</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 `;
-                renderLineageGraph(searchTerm);
+
                 addStepBtn.disabled = false;
                 currentBundle.selectedNode = searchTerm;
             } else {
@@ -832,123 +769,11 @@
             }
         }
 
-        function renderLineageGraph(targetNode) {
-            const graphContainer = document.getElementById('lineageGraph');
-            graphContainer.innerHTML = '';
-
-            // 构建节点层级
-            const levels = buildGraphLevels(targetNode);
-            
-            // 计算节点位置
-            const nodePositions = calculateNodePositions(levels);
-            
-            // 渲染节点
-            Object.entries(nodePositions).forEach(([nodeName, pos]) => {
-                const node = lineageData[nodeName];
-                const nodeElement = document.createElement('div');
-                nodeElement.className = `graph-node ${nodeName === targetNode ? 'target' : ''}`;
-                nodeElement.style.left = `${pos.x}px`;
-                nodeElement.style.top = `${pos.y}px`;
-                nodeElement.innerHTML = `
-                    ${nodeName}
-                    <span class="node-type">${node.type}</span>
-                `;
-                nodeElement.onclick = () => selectGraphNode(nodeName, nodeElement);
-                graphContainer.appendChild(nodeElement);
-            });
-
-            // 渲染箭头
-            renderArrows(nodePositions, targetNode);
-        }
-
-        function buildGraphLevels(targetNode) {
-            const levels = {};
-            const visited = new Set();
-
-            function traverse(node, level) {
-                if (visited.has(node)) return;
-                visited.add(node);
-
-                if (!levels[level]) levels[level] = [];
-                levels[level].push(node);
-
-                const upstream = lineageData[node]?.upstream || [];
-                upstream.forEach(upNode => {
-                    traverse(upNode, level + 1);
-                });
-            }
-
-            traverse(targetNode, 0);
-            return levels;
-        }
-
-        function calculateNodePositions(levels) {
-            const positions = {};
-            const levelHeight = 80;
-            const nodeWidth = 120;
-            const nodeHeight = 40;
-            const horizontalSpacing = 20;
-
-            Object.entries(levels).forEach(([level, nodes]) => {
-                const levelNum = parseInt(level);
-                const totalWidth = nodes.length * (nodeWidth + horizontalSpacing) - horizontalSpacing;
-                const startX = (400 - totalWidth) / 2;
-
-                nodes.forEach((node, index) => {
-                    positions[node] = {
-                        x: startX + index * (nodeWidth + horizontalSpacing),
-                        y: 20 + levelNum * levelHeight,
-                        width: nodeWidth,
-                        height: nodeHeight
-                    };
-                });
-            });
-
-            return positions;
-        }
-
-        function renderArrows(positions, targetNode) {
-            const graphContainer = document.getElementById('lineageGraph');
-
-            Object.entries(positions).forEach(([nodeName, pos]) => {
-                const node = lineageData[nodeName];
-                if (node.upstream) {
-                    node.upstream.forEach(upNode => {
-                        if (positions[upNode]) {
-                            const upPos = positions[upNode];
-                            
-                            // 计算箭头位置
-                            const fromX = upPos.x + upPos.width / 2;
-                            const fromY = upPos.y + upPos.height;
-                            const toX = pos.x + pos.width / 2;
-                            const toY = pos.y;
-                            
-                            // 创建箭头
-                            const arrow = document.createElement('div');
-                            arrow.className = 'graph-arrow';
-                            
-                            // 计算箭头长度和角度
-                            const length = Math.sqrt(Math.pow(toX - fromX, 2) + Math.pow(toY - fromY, 2));
-                            const angle = Math.atan2(toY - fromY, toX - fromX) * 180 / Math.PI;
-                            
-                            arrow.style.width = `${length}px`;
-                            arrow.style.left = `${fromX}px`;
-                            arrow.style.top = `${fromY}px`;
-                            arrow.style.transform = `rotate(${angle}deg)`;
-                            arrow.style.transformOrigin = '0 0';
-                            
-                            graphContainer.appendChild(arrow);
-                        }
-                    });
-                }
-            });
-        }
-
-        function selectGraphNode(nodeName, element) {
-            document.querySelectorAll('.graph-node').forEach(node => {
+        function selectNode(nodeName) {
+            document.querySelectorAll('.lineage-node').forEach(node => {
                 node.classList.remove('selected');
             });
-            element.classList.add('selected');
+            event.target.closest('.lineage-node').classList.add('selected');
             currentBundle.selectedNode = nodeName;
             document.getElementById('addStepBtn').disabled = false;
         }
@@ -977,7 +802,7 @@
             
             currentBundle.selectedNode = null;
             document.getElementById('addStepBtn').disabled = true;
-            document.querySelectorAll('.graph-node').forEach(node => {
+            document.querySelectorAll('.lineage-node').forEach(node => {
                 node.classList.remove('selected');
             });
         }
@@ -1012,8 +837,7 @@
             const paramType = selectElement.value;
             
             if (paramType && parameterTypes[paramType]) {
-                const defaultValue = paramType === 'date' ? new Date().toISOString().split('T')[0] : parameterTypes[paramType].values[0];
-                currentBundle.steps[stepIndex].nodes[nodeIndex].params[paramType] = defaultValue;
+                currentBundle.steps[stepIndex].nodes[nodeIndex].params[paramType] = parameterTypes[paramType].values[0];
                 renderSteps();
             }
         }
@@ -1031,6 +855,8 @@
             const original = currentBundle.steps[stepIndex].nodes[nodeIndex];
             const duplicate = JSON.parse(JSON.stringify(original));
             duplicate.id = 'node_' + Date.now();
+            // 移除无意义的_copy后缀，使用序号
+            const nodeCount = currentBundle.steps[stepIndex].nodes.length;
             duplicate.nodeName = original.nodeName;
             currentBundle.steps[stepIndex].nodes.splice(nodeIndex + 1, 0, duplicate);
             renderSteps();
@@ -1084,6 +910,7 @@
                                     </div>
                                     
                                     <div class="params-container">
+                                        <!-- Type放在第一行 -->
                                         <div class="param-row">
                                             <span class="param-label">Type:</span>
                                             <input type="text" class="config-input config-readonly" value="${node.params.type}" readonly>
@@ -1093,34 +920,17 @@
                                             <input type="text" class="config-input config-readonly" value="${node.params.fileName}" readonly>
                                         </div>
                                         
-                                        ${customParams.map(([key, value]) => {
-                                            const paramConfig = parameterTypes[key];
-                                            if (!paramConfig) return '';
-                                            
-                                            if (paramConfig.type === 'date') {
-                                                return `
-                                                    <div class="param-row">
-                                                        <span class="param-label">${paramConfig.label}:</span>
-                                                        <input type="date" class="config-date" 
-                                                               value="${value}" 
-                                                               onchange="updateNodeParam(${stepIndex}, ${nodeIndex}, '${key}', this.value)">
-                                                        <button class="btn btn-danger btn-sm" onclick="removeParameter(${stepIndex}, ${nodeIndex}, '${key}')">Remove</button>
-                                                    </div>
-                                                `;
-                                            } else {
-                                                return `
-                                                    <div class="param-row">
-                                                        <span class="param-label">${paramConfig.label}:</span>
-                                                        <select class="config-select" onchange="updateNodeParam(${stepIndex}, ${nodeIndex}, '${key}', this.value)">
-                                                            ${paramConfig.values.map(opt => 
-                                                                `<option value="${opt}" ${opt === value ? 'selected' : ''}>${opt}</option>`
-                                                            ).join('')}
-                                                        </select>
-                                                        <button class="btn btn-danger btn-sm" onclick="removeParameter(${stepIndex}, ${nodeIndex}, '${key}')">Remove</button>
-                                                    </div>
-                                                `;
-                                            }
-                                        }).join('')}
+                                        ${customParams.map(([key, value]) => `
+                                            <div class="param-row">
+                                                <span class="param-label">${parameterTypes[key]?.label || key}:</span>
+                                                <select class="config-select" onchange="updateNodeParam(${stepIndex}, ${nodeIndex}, '${key}', this.value)">
+                                                    ${parameterTypes[key].values.map(opt => 
+                                                        `<option value="${opt}" ${opt === value ? 'selected' : ''}>${opt}</option>`
+                                                    ).join('')}
+                                                </select>
+                                                <button class="btn btn-danger btn-sm" onclick="removeParameter(${stepIndex}, ${nodeIndex}, '${key}')">Remove</button>
+                                            </div>
+                                        `).join('')}
                                     </div>
                                     
                                     ${availableParams.length > 0 ? `
@@ -1170,4 +980,83 @@
             if (existingIndex >= 0) {
                 savedBundles[existingIndex] = JSON.parse(JSON.stringify(currentBundle));
             } else {
-                savedBundles.push(JSON.parse
+                savedBundles.push(JSON.parse(JSON.stringify(currentBundle)));
+            }
+            
+            updateEditorTitle();
+            alert(`Bundle "${name}" saved successfully!`);
+            showBundleList();
+        }
+
+        function runWorkflow() {
+            if (currentBundle.steps.length === 0) {
+                alert('Please add at least one step to run');
+                return;
+            }
+
+            if (!confirm(`Run workflow "${currentBundle.name}"?`)) return;
+
+            document.querySelectorAll('.execution-results').forEach(el => {
+                el.style.display = 'none';
+            });
+
+            currentBundle.steps.forEach(step => {
+                step.nodes.forEach(node => {
+                    node.status = 'pending';
+                });
+            });
+            renderSteps();
+
+            alert('Workflow execution started!');
+
+            let stepIndex = 0;
+            
+            function executeNextStep() {
+                if (stepIndex >= currentBundle.steps.length) {
+                    const allSuccess = currentBundle.steps.every(step => 
+                        step.nodes.every(node => node.status === 'success')
+                    );
+                    
+                    if (allSuccess) {
+                        alert('✅ Workflow completed successfully!');
+                    } else {
+                        alert('⚠️ Workflow completed with some failures');
+                    }
+                    return;
+                }
+
+                const step = currentBundle.steps[stepIndex];
+                const resultsElement = document.getElementById(`results-${stepIndex}`);
+                
+                if (resultsElement) {
+                    resultsElement.style.display = 'block';
+                }
+
+                step.nodes.forEach(node => {
+                    node.status = 'running';
+                });
+                renderSteps();
+
+                setTimeout(() => {
+                    step.nodes.forEach(node => {
+                        node.status = Math.random() > 0.2 ? 'success' : 'failed';
+                    });
+                    renderSteps();
+
+                    stepIndex++;
+                    executeNextStep();
+                }, 2000);
+            }
+
+            executeNextStep();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderBundleList();
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') searchLineage();
+            });
+        });
+    </script>
+</body>
+</html>
