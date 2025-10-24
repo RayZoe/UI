@@ -1,1092 +1,1173 @@
-我将为您创建一个完整的可执行HTML文件，包含所有UI功能。以下是完整的代码：
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workflow Orchestrator - Big Data Management Platform</title>
+    <title>Workflow Orchestrator - Big Data Platform</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         body {
-            background: #f5f7fa;
+            background: #f8f9fa;
             color: #333;
         }
-        
+
         .container {
             padding: 20px;
-            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
         }
-        
-        .bundle-header {
+
+        .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            padding: 20px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            border-left: 4px solid #1890ff;
-        }
-        
-        .action-buttons {
-            display: flex;
-            gap: 10px;
-        }
-        
-        .action-buttons button {
-            padding: 10px 20px;
-            border: 1px solid #d9d9d9;
-            background: white;
-            cursor: pointer;
-            border-radius: 6px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-        
-        .action-buttons button:hover {
-            border-color: #1890ff;
-            color: #1890ff;
-        }
-        
-        .action-buttons button.primary {
-            background: #1890ff;
-            color: white;
-            border-color: #1890ff;
-        }
-        
-        .action-buttons button.primary:hover {
-            background: #40a9ff;
-            border-color: #40a9ff;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
         }
 
-        /* Search Bar */
-        .search-container {
-            margin-bottom: 20px;
-            padding: 20px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        .header h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            font-weight: 600;
         }
-        
-        .search-box {
+
+        .action-buttons {
             display: flex;
             gap: 12px;
-            align-items: center;
         }
-        
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #219a52;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .bundle-list {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .bundle-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .bundle-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .bundle-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .bundle-description {
+            color: #6c757d;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .bundle-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 8px;
+        }
+
+        .bundle-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .bundle-card:hover .bundle-actions {
+            opacity: 1;
+        }
+
+        .editor-container {
+            display: none;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: #2c3e50;
+            color: white;
+        }
+
+        .editor-content {
+            display: flex;
+            height: 70vh;
+        }
+
+        .lineage-panel {
+            width: 400px;
+            background: #f8f9fa;
+            border-right: 1px solid #e9ecef;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .search-section {
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
         .search-input {
             flex: 1;
-            padding: 12px 16px;
-            border: 1px solid #d9d9d9;
-            border-radius: 8px;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
             font-size: 14px;
-            transition: border-color 0.3s;
         }
-        
-        .search-input:focus {
-            outline: none;
-            border-color: #1890ff;
-            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
-        }
-        
+
         .search-btn {
-            padding: 12px 24px;
-            background: #1890ff;
+            padding: 10px 16px;
+            background: #3498db;
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .add-step-btn {
+            width: 100%;
+            padding: 12px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
             cursor: pointer;
             font-weight: 500;
-            transition: background 0.3s;
+            margin-bottom: 16px;
+            transition: background 0.3s ease;
+            font-size: 14px;
         }
-        
-        .search-btn:hover {
-            background: #40a9ff;
+
+        .add-step-btn:hover {
+            background: #219a52;
         }
-        
-        /* Lineage Results */
-        .lineage-results {
-            margin-top: 20px;
-            padding: 20px;
-            background: #f8f9fa;
+
+        .add-step-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .lineage-visualization {
+            background: white;
             border-radius: 8px;
-            border-left: 4px solid #52c41a;
-            display: none;
+            padding: 16px;
+            border: 1px solid #e9ecef;
         }
-        
+
         .lineage-title {
             font-weight: 600;
-            margin-bottom: 16px;
-            color: #333;
-            font-size: 16px;
-        }
-        
-        .lineage-path {
-            margin-bottom: 16px;
-            padding: 16px;
-            background: white;
-            border-radius: 8px;
-            border: 1px solid #e8e8e8;
-        }
-        
-        .upstream-item {
-            padding: 8px 16px;
-            margin: 4px;
-            background: #e6f7ff;
-            border-radius: 6px;
-            display: inline-block;
-            font-size: 13px;
-            border: 1px solid #91d5ff;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-weight: 500;
-        }
-        
-        .upstream-item:hover {
-            background: #bae7ff;
-            transform: translateY(-1px);
-        }
-        
-        .upstream-item.selected {
-            background: #b7eb8f;
-            border-color: #73d13d;
-            color: #389e0d;
-        }
-        
-        .run-selected-btn {
-            background: #52c41a;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
+            margin-bottom: 12px;
+            color: #2c3e50;
             font-size: 14px;
-            font-weight: 500;
-            margin-top: 16px;
-            transition: background 0.3s;
         }
-        
-        .run-selected-btn:hover {
-            background: #73d13d;
+
+        .lineage-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
-        
-        /* Step Styles */
-        .step {
-            margin: 24px 0;
-            border: 2px solid #e8e8e8;
-            border-radius: 12px;
-            padding: 24px;
+
+        .lineage-level {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 40px;
+        }
+
+        .level-label {
+            font-size: 12px;
+            color: #6c757d;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .level-nodes {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .lineage-node {
+            padding: 6px 10px;
             background: white;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            cursor: move;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
         }
-        
-        .step::before {
-            content: '';
+
+        .lineage-node:hover {
+            border-color: #3498db;
+            background: #f0f8ff;
+        }
+
+        .lineage-node.selected {
+            border-color: #27ae60;
+            background: #f0fff4;
+            font-weight: 600;
+        }
+
+        .lineage-node.target {
+            border-color: #e74c3c;
+            background: #fff0f0;
+            font-weight: 600;
+        }
+
+        .node-type {
+            font-size: 10px;
+            padding: 1px 4px;
+            border-radius: 2px;
+            background: #ecf0f1;
+            color: #6c757d;
+            margin-left: 4px;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            color: #6c757d;
+            font-size: 12px;
+            margin: 4px 0;
+        }
+
+        .dependency-arrow {
             position: absolute;
-            left: -12px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 8px;
-            height: 8px;
-            background: #1890ff;
-            border-radius: 50%;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #3498db;
+            font-size: 10px;
         }
-        
-        .step.dragging {
-            opacity: 0.8;
-            transform: scale(1.02);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-            border-color: #1890ff;
+
+        .dependency-line {
+            position: absolute;
+            background: #3498db;
+            height: 1px;
+            pointer-events: none;
         }
-        
+
+        .canvas-panel {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+
         .step-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e9ecef;
         }
-        
-        .step-title-input {
-            border: 1px solid #d9d9d9;
-            padding: 12px 16px;
-            border-radius: 8px;
+
+        .step-title {
             font-size: 16px;
             font-weight: 600;
-            width: 300px;
-            transition: border-color 0.3s;
+            color: #2c3e50;
         }
-        
-        .step-title-input:focus {
-            outline: none;
-            border-color: #1890ff;
-            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+
+        .step-actions {
+            display: flex;
+            gap: 6px;
         }
-        
-        .step-order {
-            background: linear-gradient(135deg, #1890ff, #096dd9);
-            color: white;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-        
-        /* Node Styles */
+
         .nodes-container {
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin-bottom: 16px;
         }
-        
-        .node {
-            border: 1px solid #e8e8e8;
-            border-radius: 8px;
-            padding: 20px;
+
+        .node-card {
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 12px;
             background: #fafafa;
-            transition: all 0.3s ease;
-            position: relative;
         }
-        
-        .node.highlight-target {
-            border: 2px solid #ff4d4f;
-            background: #fff2f0;
-            box-shadow: 0 2px 8px rgba(255, 77, 79, 0.2);
-        }
-        
-        .node.highlight-upstream {
-            border: 2px solid #1890ff;
-            background: #f0f8ff;
-            box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
-        }
-        
-        .node.highlight-selected {
-            border: 2px solid #52c41a;
-            background: #f6ffed;
-            box-shadow: 0 2px 8px rgba(82, 196, 26, 0.2);
-        }
-        
+
         .node-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 8px;
         }
-        
-        .node-type-select {
-            border: 1px solid #d9d9d9;
-            padding: 8px 12px;
-            border-radius: 6px;
+
+        .node-title {
+            font-weight: 600;
+            color: #2c3e50;
             font-size: 14px;
-            background: white;
-            min-width: 140px;
-            cursor: pointer;
         }
-        
+
         .node-actions {
             display: flex;
-            gap: 8px;
+            gap: 4px;
         }
-        
-        .node-actions button {
-            padding: 6px 12px;
-            border: 1px solid #d9d9d9;
-            background: white;
-            cursor: pointer;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 500;
-            transition: all 0.3s;
-        }
-        
-        .node-actions button:hover {
-            border-color: #1890ff;
-            color: #1890ff;
-        }
-        
-        /* Parameter Blocks */
+
         .params-container {
+            margin-bottom: 8px;
+        }
+
+        .param-row {
             display: flex;
-            flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 16px;
-        }
-        
-        .param-block {
-            display: flex;
+            margin-bottom: 8px;
             align-items: center;
-            gap: 8px;
-            padding: 10px 14px;
-            background: white;
-            border: 1px solid #e8e8e8;
-            border-radius: 6px;
-            min-width: 220px;
-            transition: border-color 0.3s;
         }
-        
-        .param-block:hover {
-            border-color: #1890ff;
+
+        .param-label {
+            min-width: 100px;
+            font-weight: 500;
+            color: #2c3e50;
+            font-size: 13px;
         }
-        
-        .param-type-select {
-            border: 1px solid #d9d9d9;
-            padding: 6px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-            background: white;
-            min-width: 90px;
-            cursor: pointer;
-        }
-        
-        .param-value-select {
-            border: 1px solid #d9d9d9;
-            padding: 6px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-            background: white;
+
+        .config-input, .config-select, .config-date {
             flex: 1;
-            min-width: 110px;
-            cursor: pointer;
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
         }
-        
-        .param-remove {
-            background: #ff4d4f;
+
+        .config-readonly {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 1px solid #e9ecef;
+            cursor: not-allowed;
+        }
+
+        .add-param-section {
+            margin-top: 8px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border: 1px dashed #dee2e6;
+        }
+
+        .param-type-select {
+            width: 120px;
+            padding: 4px 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 8px;
+        }
+
+        .add-param-btn {
+            background: #3498db;
             color: white;
             border: none;
-            border-radius: 4px;
             padding: 4px 8px;
+            border-radius: 4px;
             cursor: pointer;
             font-size: 12px;
-            transition: background 0.3s;
         }
-        
-        .param-remove:hover {
-            background: #ff7875;
-        }
-        
-        .add-param-btn {
-            background: #f5f5f5;
-            border: 1px dashed #d9d9d9;
-            padding: 10px 16px;
+
+        .add-node-btn {
+            background: #f8f9fa;
+            border: 1px dashed #dee2e6;
+            padding: 10px;
             border-radius: 6px;
             cursor: pointer;
+            text-align: center;
+            color: #6c757d;
+            transition: all 0.3s ease;
             font-size: 13px;
-            color: #666;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
         }
-        
-        .add-param-btn:hover {
-            border-color: #1890ff;
-            color: #1890ff;
-            background: #f0f8ff;
-        }
-        
-        /* Add Node Button */
-        .add-node-row {
-            text-align: center;
-            margin: 16px 0;
-        }
-        
-        .add-node-btn {
-            background: #f5f5f5;
-            border: 2px dashed #d9d9d9;
-            padding: 14px 24px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            color: #666;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s;
-            font-weight: 500;
-        }
-        
+
         .add-node-btn:hover {
-            border-color: #1890ff;
-            color: #1890ff;
+            border-color: #3498db;
+            color: #3498db;
             background: #f0f8ff;
-            transform: translateY(-1px);
         }
-        
-        /* Step Footer */
-        .step-footer {
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid #f0f0f0;
-        }
-        
-        /* Add Step Button */
-        .add-step-final {
-            background: #f5f5f5;
-            border: 2px dashed #d9d9d9;
-            padding: 24px;
-            border-radius: 12px;
-            cursor: pointer;
-            text-align: center;
-            color: #666;
-            margin: 24px 0;
-            transition: all 0.3s;
-            font-weight: 500;
-        }
-        
-        .add-step-final:hover {
-            border-color: #1890ff;
-            color: #1890ff;
-            background: #f0f8ff;
-            transform: translateY(-1px);
-        }
-        
-        /* Execution Results */
+
         .execution-results {
-            margin-top: 20px;
-            padding: 20px;
+            margin-top: 16px;
+            padding: 12px;
             background: #f8f9fa;
-            border-radius: 8px;
-            border-left: 4px solid #1890ff;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+            display: none;
         }
-        
+
         .results-title {
             font-weight: 600;
-            margin-bottom: 12px;
-            color: #333;
+            margin-bottom: 8px;
+            color: #2c3e50;
             font-size: 14px;
         }
-        
+
         .result-item {
-            padding: 8px 12px;
-            margin-bottom: 6px;
+            padding: 6px 8px;
+            margin-bottom: 4px;
             background: white;
             border-radius: 4px;
             font-family: 'Monaco', 'Menlo', monospace;
-            font-size: 12px;
-            border-left: 3px solid #52c41a;
+            font-size: 11px;
+            border-left: 3px solid #27ae60;
         }
 
-        /* Node Name Badge */
-        .node-name-badge {
-            font-size: 12px;
-            color: #666;
-            margin-left: 12px;
-            padding: 4px 8px;
-            background: #f0f0f0;
+        .status-pending { color: #f39c12; }
+        .status-running { color: #3498db; }
+        .status-success { color: #27ae60; }
+        .status-failed { color: #e74c3c; }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* 血缘关系图样式 */
+        .lineage-graph {
+            position: relative;
+            min-height: 200px;
+        }
+
+        .graph-node {
+            position: absolute;
+            padding: 8px 12px;
+            background: white;
+            border: 1px solid #e9ecef;
             border-radius: 4px;
-            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-width: 100px;
         }
 
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .container {
-                padding: 12px;
-            }
-            
-            .bundle-header {
-                flex-direction: column;
-                gap: 16px;
-                align-items: flex-start;
-            }
-            
-            .step-title-input {
-                width: 100%;
-            }
-            
-            .search-box {
-                flex-direction: column;
-            }
-            
-            .param-block {
-                min-width: 100%;
-            }
+        .graph-node:hover {
+            border-color: #3498db;
+            background: #f0f8ff;
+        }
+
+        .graph-node.selected {
+            border-color: #27ae60;
+            background: #f0fff4;
+            font-weight: 600;
+        }
+
+        .graph-node.target {
+            border-color: #e74c3c;
+            background: #fff0f0;
+            font-weight: 600;
+        }
+
+        .graph-arrow {
+            position: absolute;
+            background: #3498db;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .graph-arrow::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 6px solid #3498db;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="bundle-header">
-            <div style="flex: 1;">
-                <input type="text" class="step-title-input" value="Daily Data Processing Flow" id="bundleName">
-                <div style="font-size: 13px; color: #666; margin-top: 8px; line-height: 1.4;">
-                    Workflow Orchestrator - Drag steps to reorder • Click nodes to configure parameters
+        <div id="bundleListView">
+            <div class="header">
+                <h1>Workflow Bundles</h1>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="showEditor()">
+                        Create New Bundle
+                    </button>
                 </div>
             </div>
-            <div class="action-buttons">
-                <button onclick="saveBundle()">💾 Save</button>
-                <button class="primary" onclick="runBundle()">🚀 Run</button>
+
+            <div class="bundle-list" id="bundleListContainer">
+                <!-- Bundles will be dynamically rendered here -->
             </div>
         </div>
 
-        <!-- Search Bar -->
-        <div class="search-container">
-            <div class="search-box">
-                <input type="text" class="search-input" id="searchInput" placeholder="Search for nodes (e.g., report1, python3.2, spark2.1)">
-                <button class="search-btn" onclick="searchLineage()">🔍 Search Lineage</button>
+        <div id="bundleEditorView" class="editor-container">
+            <div class="editor-header">
+                <h2 id="editorTitle">Create New Bundle</h2>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="showBundleList()">
+                        Back to Bundles
+                    </button>
+                    <button class="btn btn-success" onclick="saveBundle()">
+                        Save Bundle
+                    </button>
+                    <button class="btn btn-primary" onclick="runWorkflow()">
+                        Run Workflow
+                    </button>
+                </div>
             </div>
-            <div id="lineageResults" class="lineage-results">
-                <!-- Lineage results will be displayed here -->
+
+            <div class="editor-content">
+                <div class="lineage-panel">
+                    <div class="search-section">
+                        <div class="search-box">
+                            <input type="text" class="search-input" id="searchInput" 
+                                   placeholder="Search for nodes (e.g., report1, xxxx1_1.py)">
+                            <button class="search-btn" onclick="searchLineage()">Search</button>
+                        </div>
+                        <button class="add-step-btn" id="addStepBtn" disabled onclick="addStepFromSelection()">
+                            Add Step
+                        </button>
+                    </div>
+
+                    <div id="lineageResults">
+                        <div class="empty-state">
+                            <h3>Search for Nodes</h3>
+                            <p>Enter a node name to discover lineage relationships</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="canvas-panel">
+                    <div id="stepsContainer" class="steps-container">
+                        <div class="empty-state">
+                            <h3>No Steps Added Yet</h3>
+                            <p>Search for nodes in the lineage panel and add them as steps</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-        
-        <!-- Step Container -->
-        <div id="stepsContainer"></div>
-        
-        <!-- Add Step Button -->
-        <div class="add-step-final" onclick="addStep()">
-            <span>+ Add Step</span>
         </div>
     </div>
 
     <script>
-        // Sample lineage data
+        // 血缘数据 - 包含更复杂的依赖关系
         const lineageData = {
             "report1": {
-                upstream: ["python3.2", "spark3.1", "python2.2", "spark2.1"],
-                description: "Report 1 depends on multiple Python and Spark jobs"
+                type: "tableau",
+                upstream: ["xxxx1_1.py", "xxxx1_2.py", "xxxx_spark_job_1_1", "xxxx_spark_job_1_2"],
+                description: "Daily sales dashboard"
             },
-            "report3": {
-                upstream: ["python3.2", "spark3.1", "python2.2", "spark2.1"],
-                description: "Report 3 has the same upstream dependencies as Report 1"
+            "xxxx1_1.py": {
+                type: "python",
+                upstream: ["data_source_1", "config_file_1"],
+                description: "Data transformation script 1.1"
             },
-            "python3.2": {
-                upstream: ["data_source_1"],
-                description: "Python job processing data source 1"
+            "xxxx1_2.py": {
+                type: "python", 
+                upstream: ["data_source_2", "config_file_1"],
+                description: "Data transformation script 1.2"
             },
-            "spark3.1": {
-                upstream: ["data_source_2"],
-                description: "Spark job processing data source 2"
+            "xxxx_spark_job_1_1": {
+                type: "spark",
+                upstream: ["xxxx1_1.py", "xxxx1_2.py"],
+                description: "Spark processing job 1.1"
             },
-            "python2.2": {
-                upstream: ["data_source_3"],
-                description: "Python job processing data source 3"
+            "xxxx_spark_job_1_2": {
+                type: "spark",
+                upstream: ["xxxx1_1.py", "xxxx1_2.py"],
+                description: "Spark processing job 1.2"
             },
-            "spark2.1": {
-                upstream: ["data_source_4"],
-                description: "Spark job processing data source 4"
+            "data_source_1": {
+                type: "database",
+                upstream: [],
+                description: "Raw customer data table 1"
+            },
+            "data_source_2": {
+                type: "database",
+                upstream: [],
+                description: "Raw customer data table 2"
+            },
+            "config_file_1": {
+                type: "config",
+                upstream: [],
+                description: "Configuration file"
             }
         };
 
-        // Data model
-        let bundleData = {
-            name: "Daily Data Processing Flow",
-            steps: [
-                {
-                    id: "step1",
-                    name: "Step 1: Data Ingestion & Cleaning",
-                    order: 1,
-                    nodes: [
-                        {
-                            id: "node1",
-                            type: "trifacta",
-                            name: "data_cleaning",
-                            params: [
-                                { type: "command", value: "return Trifacta" },
-                                { type: "flowId", value: "3413" },
-                                { type: "scheduleType", value: "daily" }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    id: "step2", 
-                    name: "Step 2: Model Execution",
-                    order: 2,
-                    nodes: [
-                        {
-                            id: "node2",
-                            type: "python",
-                            name: "python3.2",
-                            params: [
-                                { type: "command", value: "rerun python" },
-                                { type: "scriptName", value: "model_v3.py" },
-                                { type: "inputDate", value: "2025-09-22" },
-                                { type: "executionHost", value: "10.238.xxx.xxx" }
-                            ]
-                        },
-                        {
-                            id: "node3",
-                            type: "python", 
-                            name: "python2.2",
-                            params: [
-                                { type: "command", value: "rerun python" },
-                                { type: "scriptName", value: "model_v2.py" },
-                                { type: "inputDate", value: "2025-09-22" },
-                                { type: "executionHost", value: "10.238.xxx.xxx" }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    id: "step3",
-                    name: "Step 3: Spark Processing",
-                    order: 3,
-                    nodes: [
-                        {
-                            id: "node4",
-                            type: "spark",
-                            name: "spark3.1",
-                            params: [
-                                { type: "command", value: "run spark" },
-                                { type: "jobName", value: "spark_etl_v3" }
-                            ]
-                        },
-                        {
-                            id: "node5",
-                            type: "spark",
-                            name: "spark2.1", 
-                            params: [
-                                { type: "command", value: "run spark" },
-                                { type: "jobName", value: "spark_etl_v2" }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    id: "step4",
-                    name: "Step 4: Report Generation",
-                    order: 4,
-                    nodes: [
-                        {
-                            id: "node6",
-                            type: "report",
-                            name: "report1",
-                            params: [
-                                { type: "command", value: "generate report" },
-                                { type: "reportType", value: "daily" }
-                            ]
-                        },
-                        {
-                            id: "node7",
-                            type: "report",
-                            name: "report3",
-                            params: [
-                                { type: "command", value: "generate report" },
-                                { type: "reportType", value: "daily" }
-                            ]
-                        }
-                    ]
-                }
-            ]
-        };
-
-        // Parameter templates
-        const paramTemplates = {
-            trifacta: {
-                command: { label: "Command", options: ["return Trifacta", "execute Trifacta", "run Trifacta"] },
-                flowId: { label: "Flow ID", options: [] },
-                scheduleType: { label: "Schedule", options: ["daily", "hourly", "weekly", "monthly"] }
+        const parameterTypes = {
+            "date": {
+                label: "Date",
+                values: [],
+                type: "date"
             },
-            python: {
-                command: { label: "Command", options: ["rerun python", "execute python", "run python"] },
-                scriptName: { label: "Script Name", options: [] },
-                inputDate: { label: "Input Date", options: [] },
-                executionHost: { label: "Execution Host", options: [] }
+            "execution_host": {
+                label: "Execution Host",
+                values: ["10.238.1.101", "10.238.1.102", "10.238.1.103", "10.238.1.104"],
+                type: "select"
             },
-            spark: {
-                command: { label: "Command", options: ["run spark", "execute spark", "submit spark"] },
-                jobName: { label: "Job Name", options: [] }
-            },
-            report: {
-                command: { label: "Command", options: ["generate report", "rerun report"] },
-                reportType: { label: "Report Type", options: ["daily", "weekly", "monthly", "quarterly"] }
+            "environment": {
+                label: "Environment", 
+                values: ["production", "staging", "development"],
+                type: "select"
             }
         };
 
-        // Available parameter types
-        const availableParamTypes = {
-            trifacta: ["command", "flowId", "scheduleType"],
-            python: ["command", "scriptName", "inputDate", "executionHost"],
-            spark: ["command", "jobName"],
-            report: ["command", "reportType"]
+        let currentBundle = {
+            id: null,
+            name: "New Bundle",
+            steps: [],
+            selectedNode: null
         };
 
-        // Global variables
-        let dragSource = null;
-        let dragIndex = null;
-        let selectedUpstreamNodes = new Set();
+        let savedBundles = [];
 
-        // Initialize application
-        document.addEventListener('DOMContentLoaded', function() {
+        function showBundleList() {
+            document.getElementById('bundleListView').style.display = 'block';
+            document.getElementById('bundleEditorView').style.display = 'none';
+            renderBundleList();
+        }
+
+        function showEditor() {
+            document.getElementById('bundleListView').style.display = 'none';
+            document.getElementById('bundleEditorView').style.display = 'block';
+            currentBundle = { 
+                id: 'bundle_' + Date.now(),
+                name: "New Bundle", 
+                steps: [], 
+                selectedNode: null 
+            };
+            updateEditorTitle();
             renderSteps();
-            initDragAndDrop();
-            
-            // Add Enter key support for search
-            document.getElementById('searchInput').addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    searchLineage();
-                }
-            });
-        });
+        }
 
-        // Search lineage function
-        function searchLineage() {
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
-            const resultsContainer = document.getElementById('lineageResults');
+        function updateEditorTitle() {
+            document.getElementById('editorTitle').textContent = currentBundle.name;
+        }
+
+        function renderBundleList() {
+            const container = document.getElementById('bundleListContainer');
+            if (savedBundles.length === 0) {
+                container.innerHTML = '<div class="empty-state"><h3>No Bundles Created</h3><p>Create your first workflow bundle to get started</p></div>';
+                return;
+            }
             
+            container.innerHTML = savedBundles.map(bundle => `
+                <div class="bundle-card">
+                    <div class="bundle-title">${bundle.name}</div>
+                    <div class="bundle-description">${bundle.description}</div>
+                    <div class="bundle-meta">
+                        <span>${bundle.steps?.length || 0} steps</span>
+                        <span>Last run: ${bundle.lastRun || 'Never'}</span>
+                    </div>
+                    <div class="bundle-actions">
+                        <button class="btn btn-success btn-sm" onclick="runBundle('${bundle.id}')">Run</button>
+                        <button class="btn btn-secondary btn-sm" onclick="editBundle('${bundle.id}')">Edit</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteBundle('${bundle.id}')">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function editBundle(bundleId) {
+            const bundle = savedBundles.find(b => b.id === bundleId);
+            if (bundle) {
+                currentBundle = JSON.parse(JSON.stringify(bundle));
+                showEditor();
+                updateEditorTitle();
+                renderSteps();
+            }
+        }
+
+        function runBundle(bundleId) {
+            const bundle = savedBundles.find(b => b.id === bundleId);
+            if (bundle) {
+                alert(`Running bundle: ${bundle.name}\n\nExecution started. Check logs for progress.`);
+            }
+        }
+
+        function deleteBundle(bundleId) {
+            const bundle = savedBundles.find(b => b.id === bundleId);
+            if (bundle && confirm(`Are you sure you want to delete "${bundle.name}"?`)) {
+                savedBundles = savedBundles.filter(b => b.id !== bundleId);
+                renderBundleList();
+            }
+        }
+
+        function searchLineage() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            const resultsContainer = document.getElementById('lineageResults');
+            const addStepBtn = document.getElementById('addStepBtn');
+
             if (!searchTerm) {
                 alert('Please enter a node name to search');
                 return;
             }
 
-            // Clear previous highlights and selections
-            clearHighlights();
-            selectedUpstreamNodes.clear();
-
             if (lineageData[searchTerm]) {
-                const lineage = lineageData[searchTerm];
-                resultsContainer.style.display = 'block';
                 resultsContainer.innerHTML = `
-                    <div class="lineage-title">📊 Lineage for: <strong>${searchTerm}</strong></div>
-                    <div class="lineage-path">
-                        <strong>Upstream Dependencies:</strong><br>
-                        <div style="margin-top: 8px;">
-                            ${lineage.upstream.map(node => 
-                                `<span class="upstream-item" onclick="selectUpstreamNode('${node}')">${node}</span>`
-                            ).join(' ')}
+                    <div class="lineage-visualization">
+                        <div class="lineage-title">Lineage for: ${searchTerm}</div>
+                        <div class="lineage-graph" id="lineageGraph">
+                            <!-- Graph will be rendered by JavaScript -->
                         </div>
                     </div>
-                    <div style="margin-bottom: 12px;"><strong>Description:</strong> ${lineage.description}</div>
-                    <button class="run-selected-btn" onclick="runSelectedUpstream('${searchTerm}')">
-                        🚀 Run Selected Upstream & Rerun ${searchTerm}
-                    </button>
-                    <div style="margin-top: 12px; font-size: 13px; color: #666;">
-                        Selected: <span id="selectedCount">0</span> nodes • Click nodes above to select/deselect
-                    </div>
                 `;
-
-                // Highlight the searched node and its upstream
-                highlightNode(searchTerm, 'target');
-                lineage.upstream.forEach(node => {
-                    highlightNode(node, 'upstream');
-                });
-                
-                updateSelectedCount();
+                renderLineageGraph(searchTerm);
+                addStepBtn.disabled = false;
+                currentBundle.selectedNode = searchTerm;
             } else {
-                resultsContainer.style.display = 'block';
                 resultsContainer.innerHTML = `
-                    <div class="lineage-title">❌ No lineage found for: <strong>${searchTerm}</strong></div>
-                    <div style="margin-top: 8px;">
-                        <strong>Available nodes:</strong> ${Object.keys(lineageData).join(', ')}
+                    <div class="empty-state">
+                        <h3>Node Not Found</h3>
+                        <p>No lineage data found for "${searchTerm}"</p>
                     </div>
                 `;
+                addStepBtn.disabled = true;
             }
         }
 
-        // Highlight nodes in the workflow
-        function highlightNode(nodeName, type = 'target') {
-            const allNodes = document.querySelectorAll('.node');
-            allNodes.forEach(node => {
-                const nodeNameElement = node.querySelector('[data-node-name]');
-                if (nodeNameElement && nodeNameElement.getAttribute('data-node-name') === nodeName) {
-                    node.classList.remove('highlight-target', 'highlight-upstream', 'highlight-selected');
-                    
-                    if (type === 'target') {
-                        node.classList.add('highlight-target');
-                    } else if (type === 'upstream') {
-                        node.classList.add('highlight-upstream');
-                    }
+        function renderLineageGraph(targetNode) {
+            const graphContainer = document.getElementById('lineageGraph');
+            graphContainer.innerHTML = '';
+
+            // 构建节点层级
+            const levels = buildGraphLevels(targetNode);
+            
+            // 计算节点位置
+            const nodePositions = calculateNodePositions(levels);
+            
+            // 渲染节点
+            Object.entries(nodePositions).forEach(([nodeName, pos]) => {
+                const node = lineageData[nodeName];
+                const nodeElement = document.createElement('div');
+                nodeElement.className = `graph-node ${nodeName === targetNode ? 'target' : ''}`;
+                nodeElement.style.left = `${pos.x}px`;
+                nodeElement.style.top = `${pos.y}px`;
+                nodeElement.innerHTML = `
+                    ${nodeName}
+                    <span class="node-type">${node.type}</span>
+                `;
+                nodeElement.onclick = () => selectGraphNode(nodeName, nodeElement);
+                graphContainer.appendChild(nodeElement);
+            });
+
+            // 渲染箭头
+            renderArrows(nodePositions, targetNode);
+        }
+
+        function buildGraphLevels(targetNode) {
+            const levels = {};
+            const visited = new Set();
+
+            function traverse(node, level) {
+                if (visited.has(node)) return;
+                visited.add(node);
+
+                if (!levels[level]) levels[level] = [];
+                levels[level].push(node);
+
+                const upstream = lineageData[node]?.upstream || [];
+                upstream.forEach(upNode => {
+                    traverse(upNode, level + 1);
+                });
+            }
+
+            traverse(targetNode, 0);
+            return levels;
+        }
+
+        function calculateNodePositions(levels) {
+            const positions = {};
+            const levelHeight = 80;
+            const nodeWidth = 120;
+            const nodeHeight = 40;
+            const horizontalSpacing = 20;
+
+            Object.entries(levels).forEach(([level, nodes]) => {
+                const levelNum = parseInt(level);
+                const totalWidth = nodes.length * (nodeWidth + horizontalSpacing) - horizontalSpacing;
+                const startX = (400 - totalWidth) / 2;
+
+                nodes.forEach((node, index) => {
+                    positions[node] = {
+                        x: startX + index * (nodeWidth + horizontalSpacing),
+                        y: 20 + levelNum * levelHeight,
+                        width: nodeWidth,
+                        height: nodeHeight
+                    };
+                });
+            });
+
+            return positions;
+        }
+
+        function renderArrows(positions, targetNode) {
+            const graphContainer = document.getElementById('lineageGraph');
+
+            Object.entries(positions).forEach(([nodeName, pos]) => {
+                const node = lineageData[nodeName];
+                if (node.upstream) {
+                    node.upstream.forEach(upNode => {
+                        if (positions[upNode]) {
+                            const upPos = positions[upNode];
+                            
+                            // 计算箭头位置
+                            const fromX = upPos.x + upPos.width / 2;
+                            const fromY = upPos.y + upPos.height;
+                            const toX = pos.x + pos.width / 2;
+                            const toY = pos.y;
+                            
+                            // 创建箭头
+                            const arrow = document.createElement('div');
+                            arrow.className = 'graph-arrow';
+                            
+                            // 计算箭头长度和角度
+                            const length = Math.sqrt(Math.pow(toX - fromX, 2) + Math.pow(toY - fromY, 2));
+                            const angle = Math.atan2(toY - fromY, toX - fromX) * 180 / Math.PI;
+                            
+                            arrow.style.width = `${length}px`;
+                            arrow.style.left = `${fromX}px`;
+                            arrow.style.top = `${fromY}px`;
+                            arrow.style.transform = `rotate(${angle}deg)`;
+                            arrow.style.transformOrigin = '0 0';
+                            
+                            graphContainer.appendChild(arrow);
+                        }
+                    });
                 }
             });
         }
 
-        // Clear all highlights
-        function clearHighlights() {
-            const allNodes = document.querySelectorAll('.node');
-            allNodes.forEach(node => {
-                node.classList.remove('highlight-target', 'highlight-upstream', 'highlight-selected');
+        function selectGraphNode(nodeName, element) {
+            document.querySelectorAll('.graph-node').forEach(node => {
+                node.classList.remove('selected');
             });
-            selectedUpstreamNodes.clear();
-            updateSelectedCount();
+            element.classList.add('selected');
+            currentBundle.selectedNode = nodeName;
+            document.getElementById('addStepBtn').disabled = false;
         }
 
-        // Select upstream node for execution
-        function selectUpstreamNode(nodeName) {
-            const upstreamItem = event.target;
+        function addStepFromSelection() {
+            if (!currentBundle.selectedNode) return;
             
-            if (selectedUpstreamNodes.has(nodeName)) {
-                selectedUpstreamNodes.delete(nodeName);
-                upstreamItem.classList.remove('selected');
+            const nodeInfo = lineageData[currentBundle.selectedNode];
+            const newStep = {
+                id: 'step_' + Date.now(),
+                nodes: [{
+                    id: 'node_' + Date.now(),
+                    nodeName: currentBundle.selectedNode,
+                    nodeType: nodeInfo.type,
+                    params: {
+                        fileName: currentBundle.selectedNode,
+                        type: nodeInfo.type
+                    },
+                    status: 'pending'
+                }]
+            };
+
+            currentBundle.steps.push(newStep);
+            updateEditorTitle();
+            renderSteps();
+            
+            currentBundle.selectedNode = null;
+            document.getElementById('addStepBtn').disabled = true;
+            document.querySelectorAll('.graph-node').forEach(node => {
+                node.classList.remove('selected');
+            });
+        }
+
+        function addNodeToStep(stepIndex) {
+            if (!currentBundle.selectedNode) {
+                alert('Please select a node from lineage first');
+                return;
+            }
+            
+            const nodeInfo = lineageData[currentBundle.selectedNode];
+            const newNode = {
+                id: 'node_' + Date.now(),
+                nodeName: currentBundle.selectedNode,
+                nodeType: nodeInfo.type,
+                params: {
+                    fileName: currentBundle.selectedNode,
+                    type: nodeInfo.type
+                },
+                status: 'pending'
+            };
+            
+            currentBundle.steps[stepIndex].nodes.push(newNode);
+            renderSteps();
+            
+            currentBundle.selectedNode = null;
+            document.getElementById('addStepBtn').disabled = true;
+        }
+
+        function addParameter(stepIndex, nodeIndex) {
+            const selectElement = document.querySelector(`[data-step="${stepIndex}"][data-node="${nodeIndex}"] .param-type-select`);
+            const paramType = selectElement.value;
+            
+            if (paramType && parameterTypes[paramType]) {
+                const defaultValue = paramType === 'date' ? new Date().toISOString().split('T')[0] : parameterTypes[paramType].values[0];
+                currentBundle.steps[stepIndex].nodes[nodeIndex].params[paramType] = defaultValue;
+                renderSteps();
+            }
+        }
+
+        function removeParameter(stepIndex, nodeIndex, paramKey) {
+            delete currentBundle.steps[stepIndex].nodes[nodeIndex].params[paramKey];
+            renderSteps();
+        }
+
+        function updateNodeParam(stepIndex, nodeIndex, paramKey, value) {
+            currentBundle.steps[stepIndex].nodes[nodeIndex].params[paramKey] = value;
+        }
+
+        function duplicateNode(stepIndex, nodeIndex) {
+            const original = currentBundle.steps[stepIndex].nodes[nodeIndex];
+            const duplicate = JSON.parse(JSON.stringify(original));
+            duplicate.id = 'node_' + Date.now();
+            duplicate.nodeName = original.nodeName;
+            currentBundle.steps[stepIndex].nodes.splice(nodeIndex + 1, 0, duplicate);
+            renderSteps();
+        }
+
+        function removeNode(stepIndex, nodeIndex) {
+            if (currentBundle.steps[stepIndex].nodes.length > 1) {
+                currentBundle.steps[stepIndex].nodes.splice(nodeIndex, 1);
+                renderSteps();
             } else {
-                selectedUpstreamNodes.add(nodeName);
-                upstreamItem.classList.add('selected');
+                alert('Cannot remove the only node in a step');
             }
-            updateSelectedCount();
+        }
+
+        function removeStep(stepIndex) {
+            currentBundle.steps.splice(stepIndex, 1);
+            updateEditorTitle();
+            renderSteps();
+        }
+
+        function renderSteps() {
+            const container = document.getElementById('stepsContainer');
             
-            // Update node highlighting
-            const allNodes = document.querySelectorAll('.node');
-            allNodes.forEach(node => {
-                const nodeNameElement = node.querySelector('[data-node-name]');
-                if (nodeNameElement && nodeNameElement.getAttribute('data-node-name') === nodeName) {
-                    node.classList.remove('highlight-selected');
-                    if (selectedUpstreamNodes.has(nodeName)) {
-                        node.classList.add('highlight-selected');
-                    } else {
-                        node.classList.add('highlight-upstream');
-                    }
-                }
-            });
-        }
-
-        // Update selected count display
-        function updateSelectedCount() {
-            const countElement = document.getElementById('selectedCount');
-            if (countElement) {
-                countElement.textContent = selectedUpstreamNodes.size;
-            }
-        }
-
-        // Run selected upstream nodes and rerun target
-        function runSelectedUpstream(targetNode) {
-            if (selectedUpstreamNodes.size === 0) {
-                alert('Please select at least one upstream node to run');
+            if (currentBundle.steps.length === 0) {
+                container.innerHTML = '<div class="empty-state"><h3>No Steps Added</h3><p>Add steps from the lineage panel</p></div>';
                 return;
             }
 
-            const selectedNodes = Array.from(selectedUpstreamNodes).join(', ');
-            const confirmation = confirm(`Are you sure you want to run:\n\nSelected upstream: ${selectedNodes}\nThen rerun: ${targetNode}\n\nThis will execute the selected workflow steps.`);
-            
-            if (confirmation) {
-                alert(`✅ Execution started!\n\nRunning: ${selectedNodes}\nThen rerunning: ${targetNode}\n\nCheck execution logs for progress.`);
-                
-                // Here you would implement the actual execution logic
-                console.log('Running upstream:', selectedUpstreamNodes);
-                console.log('Rerunning target:', targetNode);
-                
-                // Simulate execution results
-                setTimeout(() => {
-                    alert('🎉 Execution completed successfully!');
-                }, 1000);
-            }
-        }
-
-        // Render all Steps
-        function renderSteps() {
-            const container = document.getElementById('stepsContainer');
-            container.innerHTML = '';
-
-            bundleData.steps.forEach((step, index) => {
-                const stepDiv = document.createElement('div');
-                stepDiv.className = 'step';
-                stepDiv.setAttribute('data-step-id', step.id);
-                stepDiv.setAttribute('draggable', 'true');
-                
-                stepDiv.innerHTML = `
+            container.innerHTML = currentBundle.steps.map((step, stepIndex) => `
+                <div class="step-card">
                     <div class="step-header">
-                        <input type="text" class="step-title-input" value="${step.name}" 
-                               onchange="updateStepName('${step.id}', this.value)">
-                        <div class="step-order">${step.order}</div>
+                        <div class="step-title">Step ${stepIndex + 1}</div>
+                        <div class="step-actions">
+                            <button class="btn btn-danger btn-sm" onclick="removeStep(${stepIndex})">Remove Step</button>
+                        </div>
                     </div>
                     
                     <div class="nodes-container">
+                        ${step.nodes.map((node, nodeIndex) => {
+                            const customParams = Object.entries(node.params).filter(([key]) => !['fileName', 'type'].includes(key));
+                            const availableParams = Object.keys(parameterTypes).filter(key => !node.params[key]);
+                            
+                            return `
+                                <div class="node-card" data-step="${stepIndex}" data-node="${nodeIndex}">
+                                    <div class="node-header">
+                                        <div class="node-title">${node.nodeName}</div>
+                                        <div class="node-actions">
+                                            <button class="btn btn-secondary btn-sm" onclick="duplicateNode(${stepIndex}, ${nodeIndex})">Duplicate</button>
+                                            <button class="btn btn-danger btn-sm" onclick="removeNode(${stepIndex}, ${nodeIndex})">Remove</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="params-container">
+                                        <div class="param-row">
+                                            <span class="param-label">Type:</span>
+                                            <input type="text" class="config-input config-readonly" value="${node.params.type}" readonly>
+                                        </div>
+                                        <div class="param-row">
+                                            <span class="param-label">File Name:</span>
+                                            <input type="text" class="config-input config-readonly" value="${node.params.fileName}" readonly>
+                                        </div>
+                                        
+                                        ${customParams.map(([key, value]) => {
+                                            const paramConfig = parameterTypes[key];
+                                            if (!paramConfig) return '';
+                                            
+                                            if (paramConfig.type === 'date') {
+                                                return `
+                                                    <div class="param-row">
+                                                        <span class="param-label">${paramConfig.label}:</span>
+                                                        <input type="date" class="config-date" 
+                                                               value="${value}" 
+                                                               onchange="updateNodeParam(${stepIndex}, ${nodeIndex}, '${key}', this.value)">
+                                                        <button class="btn btn-danger btn-sm" onclick="removeParameter(${stepIndex}, ${nodeIndex}, '${key}')">Remove</button>
+                                                    </div>
+                                                `;
+                                            } else {
+                                                return `
+                                                    <div class="param-row">
+                                                        <span class="param-label">${paramConfig.label}:</span>
+                                                        <select class="config-select" onchange="updateNodeParam(${stepIndex}, ${nodeIndex}, '${key}', this.value)">
+                                                            ${paramConfig.values.map(opt => 
+                                                                `<option value="${opt}" ${opt === value ? 'selected' : ''}>${opt}</option>`
+                                                            ).join('')}
+                                                        </select>
+                                                        <button class="btn btn-danger btn-sm" onclick="removeParameter(${stepIndex}, ${nodeIndex}, '${key}')">Remove</button>
+                                                    </div>
+                                                `;
+                                            }
+                                        }).join('')}
+                                    </div>
+                                    
+                                    ${availableParams.length > 0 ? `
+                                    <div class="add-param-section">
+                                        <select class="param-type-select">
+                                            <option value="">Add Parameter</option>
+                                            ${availableParams.map(key => 
+                                                `<option value="${key}">${parameterTypes[key].label}</option>`
+                                            ).join('')}
+                                        </select>
+                                        <button class="add-param-btn" onclick="addParameter(${stepIndex}, ${nodeIndex})">Add</button>
+                                    </div>
+                                    ` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                        
+                        <div class="add-node-btn" onclick="addNodeToStep(${stepIndex})">
+                            + Add Node to this Step
+                        </div>
+                    </div>
+                    
+                    <div class="execution-results" id="results-${stepIndex}" style="display: none;">
+                        <div class="results-title">Execution Results</div>
                         ${step.nodes.map(node => `
-                            <div class="node">
-                                <div class="node-header">
-                                    <select class="node-type-select" onchange="updateNodeType('${step.id}', '${node.id}', this.value)">
-                                        <option value="trifacta" ${node.type === 'trifacta' ? 'selected' : ''}>Trifacta</option>
-                                        <option value="python" ${node.type === 'python' ? 'selected' : ''}>Python</option>
-                                        <option value="spark" ${node.type === 'spark' ? 'selected' : ''}>Spark</option>
-                                        <option value="report" ${node.type === 'report' ? 'selected' : ''}>Report</option>
-                                    </select>
-                                    <div class="node-name-badge" data-node-name="${node.name}">
-                                        ${node.name}
-                                    </div>
-                                    <div class="node-actions">
-                                        <button onclick="cloneNode('${step.id}', '${node.id}')">📋 Clone</button>
-                                        <button onclick="deleteNode('${step.id}', '${node.id}')">🗑️ Delete</button>
-                                    </div>
-                                </div>
-                                
-                                <div class="params-container" id="params-${node.id}">
-                                    ${renderNodeParams(node)}
-                                </div>
-                                
-                                <div class="add-param-btn" onclick="addParam('${step.id}', '${node.id}')">
-                                    ➕ Add Parameter
-                                </div>
+                            <div class="result-item">
+                                ${node.nodeName}: <span class="status-${node.status}">${node.status.toUpperCase()}</span>
                             </div>
                         `).join('')}
                     </div>
-                    
-                    <div class="add-node-row">
-                        <div class="add-node-btn" onclick="addNode('${step.id}')">
-                            ➕ Add Node
-                        </div>
-                    </div>
-                    
-                    <div class="step-footer">
-                        <div class="execution-results">
-                            <div class="results-title">Execution Results</div>
-                            ${renderStepResults(step)}
-                        </div>
-                    </div>
-                `;
-                
-                container.appendChild(stepDiv);
-            });
+                </div>
+            `).join('');
         }
 
-        // Render Node parameters
-        function renderNodeParams(node) {
-            return node.params.map((param, paramIndex) => {
-                const template = paramTemplates[node.type]?.[param.type] || { label: param.type, options: [] };
-                const availableTypes = availableParamTypes[node.type] || [];
-                const unusedTypes = availableTypes.filter(type => 
-                    !node.params.some(p => p.type === type) || type === param.type
-                );
-                
-                return `
-                    <div class="param-block">
-                        <select class="param-type-select" onchange="updateParamType('${node.id}', ${paramIndex}, this.value)">
-                            ${unusedTypes.map(type => `
-                                <option value="${type}" ${type === param.type ? 'selected' : ''}>
-                                    ${paramTemplates[node.type]?.[type]?.label || type}
-                                </option>
-                            `).join('')}
-                        </select>
-                        ${template.options && template.options.length > 0 ? `
-                            <select class="param-value-select" onchange="updateParamValue('${node.id}', ${paramIndex}, this.value)">
-                                ${template.options.map(opt => `
-                                    <option value="${opt}" ${opt === param.value ? 'selected' : ''}>${opt}</option>
-                                `).join('')}
-                            </select>
-                        ` : `
-                            <input type="text" class="param-value-select" value="${param.value}" 
-                                   onchange="updateParamValue('${node.id}', ${paramIndex}, this.value)" 
-                                   placeholder="Enter value">
-                        `}
-                        <button class="param-remove" onclick="removeParam('${node.id}', ${paramIndex})">×</button>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // Render Step execution results
-        function renderStepResults(step) {
-            return step.nodes.map(node => {
-                const paramsText = node.params.map(p => `${p.type}: ${p.value}`).join(', ');
-                return `<div class="result-item">${node.type} - ${paramsText}</div>`;
-            }).join('');
-        }
-
-        // Initialize drag and drop
-        function initDragAndDrop() {
-            const container = document.getElementById('stepsContainer');
-            
-            container.addEventListener('dragstart', function(e) {
-                if (e.target.classList.contains('step')) {
-                    dragSource = e.target;
-                    dragIndex = Array.from(container.children).indexOf(dragSource);
-                    e.target.classList.add('dragging');
-                    e.dataTransfer.effectAllowed = 'move';
-                }
-            });
-            
-            container.addEventListener('dragover', function(e) {
-                e.preventDefault();
-                const afterElement = getDragAfterElement(container, e.clientY);
-                const draggable = document.querySelector('.step.dragging');
-                if (draggable) {
-                    if (afterElement == null) {
-                        container.appendChild(draggable);
-                    } else {
-                        container.insertBefore(draggable, afterElement);
-                    }
-                }
-            });
-            
-            container.addEventListener('dragend', function(e) {
-                if (e.target.classList.contains('step')) {
-                    e.target.classList.remove('dragging');
-                    updateStepOrder();
-                }
-            });
-        }
-
-        // Get drag after element
-        function getDragAfterElement(container, y) {
-            const draggableElements = [...container.querySelectorAll('.step:not(.dragging)')];
-            
-            return draggableElements.reduce((closest, child) => {
-                const box = child.getBoundingClientRect();
-                const offset = y - box.top - box.height / 2;
-                if (offset < 0 && offset > closest.offset) {
-                    return { offset: offset, element: child };
-                } else {
-                    return closest;
-                }
-            }, { offset: Number.NEGATIVE_INFINITY }).element;
-        }
-
-        // Update Step order after drag
-        function updateStepOrder() {
-            const container = document.getElementById('stepsContainer');
-            const steps = Array.from(container.querySelectorAll('.step'));
-            
-            steps.forEach((stepElement, index) => {
-                const stepId = stepElement.getAttribute('data-step-id');
-                const step = bundleData.steps.find(s => s.id === stepId);
-                if (step) {
-                    step.order = index + 1;
-                    step.name = step.name.replace(/Step \d+:/, `Step ${index + 1}:`);
-                }
-            });
-            
-            // Reorder the data array
-            bundleData.steps.sort((a, b) => a.order - b.order);
-            renderSteps();
-            initDragAndDrop();
-        }
-
-        // Update Step name
-        function updateStepName(stepId, newName) {
-            const step = bundleData.steps.find(s => s.id === stepId);
-            if (step) {
-                step.name = newName;
+        function saveBundle() {
+            if (currentBundle.steps.length === 0) {
+                alert('Please add at least one step before saving');
+                return;
             }
-        }
 
-        // Update Node type
-        function updateNodeType(stepId, nodeId, newType) {
-            const node = findNode(nodeId);
-            if (node) {
-                node.type = newType;
-                // Reset parameters but keep the first one
-                if (node.params.length > 0) {
-                    const firstParam = node.params[0];
-                    node.params = [{
-                        type: "command",
-                        value: firstParam.value
-                    }];
-                } else {
-                    node.params = [{ type: "command", value: "" }];
-                }
-                renderSteps();
-                initDragAndDrop();
-            }
-        }
-
-        // Update parameter type
-        function updateParamType(nodeId, paramIndex, newType) {
-            const node = findNode(nodeId);
-            if (node && node.params[paramIndex]) {
-                node.params[paramIndex].type = newType;
-                const template = paramTemplates[node.type]?.[newType];
-                if (template && template.options && template.options.length > 0) {
-                    node.params[paramIndex].value = template.options[0];
-                } else {
-                    node.params[param
+            const name = prompt('Enter bundle name:', currentBundle.name) || currentBundle.name;
+            currentBundle.name = name;
+            currentBundle.description = `Workflow with ${currentBundle.steps.length} steps`;
+            currentBundle.lastRun = 'Never';
+            
+            const existingIndex = savedBundles.findIndex(b => b.id === currentBundle.id);
+            if (existingIndex >= 0) {
+                savedBundles[existingIndex] = JSON.parse(JSON.stringify(currentBundle));
+            } else {
+                savedBundles.push(JSON.parse
