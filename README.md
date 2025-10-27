@@ -236,37 +236,39 @@
         .lineage-flow {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 12px;
         }
 
         .lineage-level {
             display: flex;
-            align-items: center;
+            flex-direction: column;
             gap: 8px;
-            min-height: 40px;
         }
 
         .level-label {
             font-size: 12px;
             color: #6c757d;
-            min-width: 80px;
-            text-align: right;
+            font-weight: 500;
         }
 
         .level-nodes {
             display: flex;
-            gap: 8px;
             flex-wrap: wrap;
+            gap: 8px;
         }
 
         .lineage-node {
-            padding: 6px 10px;
+            padding: 8px 12px;
             background: white;
             border: 1px solid #e9ecef;
-            border-radius: 4px;
+            border-radius: 6px;
             font-size: 12px;
             cursor: pointer;
             transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            max-width: 100%;
         }
 
         .lineage-node:hover {
@@ -288,18 +290,24 @@
 
         .node-type {
             font-size: 10px;
-            padding: 1px 4px;
-            border-radius: 2px;
-            background: #ecf0f1;
-            color: #6c757d;
-            margin-left: 4px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
         }
 
-        .flow-arrow {
-            text-align: center;
-            color: #6c757d;
-            font-size: 12px;
-            margin: 4px 0;
+        .type-tableau {
+            background: #9b59b6;
+            color: white;
+        }
+
+        .type-python {
+            background: #3498db;
+            color: white;
+        }
+
+        .type-spark {
+            background: #e67e22;
+            color: white;
         }
 
         .canvas-panel {
@@ -488,32 +496,6 @@
             background: #f0f8ff;
         }
 
-        .execution-results {
-            margin-top: 12px;
-            padding: 10px;
-            background: #f8f9fa;
-            border-radius: 6px;
-            border-left: 4px solid #3498db;
-            display: none;
-        }
-
-        .results-title {
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #2c3e50;
-            font-size: 13px;
-        }
-
-        .result-item {
-            padding: 4px 6px;
-            margin-bottom: 3px;
-            background: white;
-            border-radius: 4px;
-            font-family: 'Monaco', 'Menlo', monospace;
-            font-size: 10px;
-            border-left: 3px solid #27ae60;
-        }
-
         .empty-state {
             text-align: center;
             padding: 40px 20px;
@@ -582,7 +564,7 @@
     </div>
 
     <script>
-        // 扩展的血缘数据 - 添加了更多示例
+        // 简化的血缘数据 - 只保留tableau、python、spark类型
         const lineageData = {
             "report1": {
                 type: "tableau",
@@ -592,87 +574,75 @@
             },
             "xxxx1_1.py": {
                 type: "python",
-                upstream: ["raw_data_extract_1", "data_validation_1"],
+                upstream: ["data_prep_1.py", "data_validation_1.py"],
                 downstream: ["report1"],
                 description: "Data transformation script 1.1"
             },
             "xxxx1_2.py": {
                 type: "python", 
-                upstream: ["raw_data_extract_2", "data_validation_2"],
+                upstream: ["data_prep_2.py", "data_validation_2.py"],
                 downstream: ["report1"],
                 description: "Data transformation script 1.2"
             },
             "xxxx_spark_job_1_1": {
                 type: "spark",
-                upstream: ["hive_table_1", "hdfs_data_1"],
+                upstream: ["spark_etl_1.py", "spark_aggregation_1.py"],
                 downstream: ["report1"],
                 description: "Spark processing job 1.1"
             },
             "xxxx_spark_job_1_2": {
                 type: "spark",
-                upstream: ["hive_table_2", "hdfs_data_2"],
+                upstream: ["spark_etl_2.py", "spark_aggregation_2.py"],
                 downstream: ["report1"],
                 description: "Spark processing job 1.2"
             },
-            "raw_data_extract_1": {
-                type: "sql",
-                upstream: ["source_db_table_1"],
-                downstream: ["xxxx1_1.py"],
-                description: "Raw data extraction from source 1"
-            },
-            "raw_data_extract_2": {
-                type: "sql",
-                upstream: ["source_db_table_2"],
-                downstream: ["xxxx1_2.py"],
-                description: "Raw data extraction from source 2"
-            },
-            "data_validation_1": {
+            "data_prep_1.py": {
                 type: "python",
-                upstream: ["raw_data_extract_1"],
+                upstream: [],
+                downstream: ["xxxx1_1.py"],
+                description: "Data preparation script 1"
+            },
+            "data_prep_2.py": {
+                type: "python",
+                upstream: [],
+                downstream: ["xxxx1_2.py"],
+                description: "Data preparation script 2"
+            },
+            "data_validation_1.py": {
+                type: "python",
+                upstream: [],
                 downstream: ["xxxx1_1.py"],
                 description: "Data validation script 1"
             },
-            "data_validation_2": {
+            "data_validation_2.py": {
                 type: "python",
-                upstream: ["raw_data_extract_2"],
+                upstream: [],
                 downstream: ["xxxx1_2.py"],
                 description: "Data validation script 2"
             },
-            "hive_table_1": {
-                type: "hive",
-                upstream: ["hdfs_data_1"],
+            "spark_etl_1.py": {
+                type: "spark",
+                upstream: [],
                 downstream: ["xxxx_spark_job_1_1"],
-                description: "Hive table for analytics 1"
+                description: "Spark ETL job 1"
             },
-            "hive_table_2": {
-                type: "hive",
-                upstream: ["hdfs_data_2"],
+            "spark_etl_2.py": {
+                type: "spark",
+                upstream: [],
                 downstream: ["xxxx_spark_job_1_2"],
-                description: "Hive table for analytics 2"
+                description: "Spark ETL job 2"
             },
-            "hdfs_data_1": {
-                type: "hdfs",
+            "spark_aggregation_1.py": {
+                type: "spark",
                 upstream: [],
-                downstream: ["hive_table_1", "xxxx_spark_job_1_1"],
-                description: "HDFS raw data storage 1"
+                downstream: ["xxxx_spark_job_1_1"],
+                description: "Spark aggregation job 1"
             },
-            "hdfs_data_2": {
-                type: "hdfs",
+            "spark_aggregation_2.py": {
+                type: "spark",
                 upstream: [],
-                downstream: ["hive_table_2", "xxxx_spark_job_1_2"],
-                description: "HDFS raw data storage 2"
-            },
-            "source_db_table_1": {
-                type: "database",
-                upstream: [],
-                downstream: ["raw_data_extract_1"],
-                description: "Source database table 1"
-            },
-            "source_db_table_2": {
-                type: "database",
-                upstream: [],
-                downstream: ["raw_data_extract_2"],
-                description: "Source database table 2"
+                downstream: ["xxxx_spark_job_1_2"],
+                description: "Spark aggregation job 2"
             },
             "report2": {
                 type: "tableau",
@@ -682,81 +652,57 @@
             },
             "xxxx2_1.py": {
                 type: "python",
-                upstream: ["customer_data_extract", "data_cleaning_2"],
+                upstream: ["customer_etl.py", "customer_cleaning.py"],
                 downstream: ["report2"],
                 description: "Customer analytics script 2.1"
             },
             "xxxx2_2.py": {
                 type: "python",
-                upstream: ["behavior_data_extract", "data_cleaning_3"],
+                upstream: ["behavior_etl.py", "behavior_cleaning.py"],
                 downstream: ["report2"],
                 description: "Behavior analytics script 2.2"
             },
             "xxxx_spark_job_2_1": {
                 type: "spark",
-                upstream: ["customer_hive_table", "behavior_hive_table"],
+                upstream: ["customer_spark_job.py", "behavior_spark_job.py"],
                 downstream: ["report2"],
                 description: "Spark customer analytics job"
             },
-            "customer_data_extract": {
-                type: "sql",
-                upstream: ["customer_source_table"],
-                downstream: ["xxxx2_1.py"],
-                description: "Customer data extraction"
-            },
-            "behavior_data_extract": {
-                type: "sql",
-                upstream: ["behavior_source_table"],
-                downstream: ["xxxx2_2.py"],
-                description: "Behavior data extraction"
-            },
-            "data_cleaning_2": {
+            "customer_etl.py": {
                 type: "python",
-                upstream: ["customer_data_extract"],
+                upstream: [],
+                downstream: ["xxxx2_1.py"],
+                description: "Customer ETL script"
+            },
+            "customer_cleaning.py": {
+                type: "python",
+                upstream: [],
                 downstream: ["xxxx2_1.py"],
                 description: "Customer data cleaning"
             },
-            "data_cleaning_3": {
+            "behavior_etl.py": {
                 type: "python",
-                upstream: ["behavior_data_extract"],
+                upstream: [],
+                downstream: ["xxxx2_2.py"],
+                description: "Behavior ETL script"
+            },
+            "behavior_cleaning.py": {
+                type: "python",
+                upstream: [],
                 downstream: ["xxxx2_2.py"],
                 description: "Behavior data cleaning"
             },
-            "customer_hive_table": {
-                type: "hive",
-                upstream: ["customer_hdfs_data"],
+            "customer_spark_job.py": {
+                type: "spark",
+                upstream: [],
                 downstream: ["xxxx_spark_job_2_1"],
-                description: "Customer data hive table"
+                description: "Customer Spark processing"
             },
-            "behavior_hive_table": {
-                type: "hive",
-                upstream: ["behavior_hdfs_data"],
+            "behavior_spark_job.py": {
+                type: "spark",
+                upstream: [],
                 downstream: ["xxxx_spark_job_2_1"],
-                description: "Behavior data hive table"
-            },
-            "customer_hdfs_data": {
-                type: "hdfs",
-                upstream: [],
-                downstream: ["customer_hive_table"],
-                description: "Customer HDFS data"
-            },
-            "behavior_hdfs_data": {
-                type: "hdfs",
-                upstream: [],
-                downstream: ["behavior_hive_table"],
-                description: "Behavior HDFS data"
-            },
-            "customer_source_table": {
-                type: "database",
-                upstream: [],
-                downstream: ["customer_data_extract"],
-                description: "Customer source table"
-            },
-            "behavior_source_table": {
-                type: "database",
-                upstream: [],
-                downstream: ["behavior_data_extract"],
-                description: "Behavior source table"
+                description: "Behavior Spark processing"
             }
         };
 
@@ -829,7 +775,7 @@
             dropdown.innerHTML = suggestions.map(suggestion => `
                 <div class="suggestion-item" onclick="selectSuggestion('${suggestion.name}')">
                     ${suggestion.name}
-                    <span class="suggestion-type">${suggestion.type}</span>
+                    <span class="suggestion-type type-${suggestion.type}">${suggestion.type}</span>
                     <div style="font-size: 11px; color: #6c757d; margin-top: 2px;">${suggestion.description}</div>
                 </div>
             `).join('');
@@ -911,21 +857,20 @@
             if (fullLineage) {
                 resultsContainer.innerHTML = `
                     <div class="lineage-visualization">
-                        <div class="lineage-title">Lineage for: ${searchTerm} <span class="node-type">${fullLineage.type}</span></div>
+                        <div class="lineage-title">Lineage for: ${searchTerm}</div>
                         <div class="lineage-flow">
                             ${fullLineage.upstream.length > 0 ? `
                                 <div class="lineage-level">
-                                    <div class="level-label">Upstream</div>
+                                    <div class="level-label">Upstream (${fullLineage.upstream.length})</div>
                                     <div class="level-nodes">
                                         ${fullLineage.upstream.map(upNode => `
                                             <div class="lineage-node" onclick="selectNode('${upNode}')">
                                                 ${upNode}
-                                                <span class="node-type">${lineageData[upNode]?.type}</span>
+                                                <span class="node-type type-${lineageData[upNode]?.type}">${lineageData[upNode]?.type}</span>
                                             </div>
                                         `).join('')}
                                     </div>
                                 </div>
-                                <div class="flow-arrow">↓</div>
                             ` : ''}
                             
                             <div class="lineage-level">
@@ -933,20 +878,19 @@
                                 <div class="level-nodes">
                                     <div class="lineage-node target" onclick="selectNode('${searchTerm}')">
                                         ${searchTerm}
-                                        <span class="node-type">${fullLineage.type}</span>
+                                        <span class="node-type type-${fullLineage.type}">${fullLineage.type}</span>
                                     </div>
                                 </div>
                             </div>
                             
                             ${fullLineage.downstream.length > 0 ? `
-                                <div class="flow-arrow">↓</div>
                                 <div class="lineage-level">
-                                    <div class="level-label">Downstream</div>
+                                    <div class="level-label">Downstream (${fullLineage.downstream.length})</div>
                                     <div class="level-nodes">
                                         ${fullLineage.downstream.map(downNode => `
                                             <div class="lineage-node" onclick="selectNode('${downNode}')">
                                                 ${downNode}
-                                                <span class="node-type">${lineageData[downNode]?.type}</span>
+                                                <span class="node-type type-${lineageData[downNode]?.type}">${lineageData[downNode]?.type}</span>
                                             </div>
                                         `).join('')}
                                     </div>
