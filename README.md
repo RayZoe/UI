@@ -94,61 +94,12 @@
             font-size: 12px;
         }
 
-        .bundle-list {
-            display: grid;
-            gap: 16px;
-            margin-bottom: 30px;
-        }
-
-        .bundle-card {
-            background: white;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            border-left: 4px solid #3498db;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .bundle-card:hover {
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-        }
-
-        .bundle-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 4px;
-        }
-
-        .bundle-description {
-            color: #6c757d;
-            font-size: 13px;
-            line-height: 1.4;
-        }
-
-        .bundle-meta {
-            display: flex;
-            gap: 16px;
-            font-size: 12px;
-            color: #6c757d;
-            margin-top: 8px;
-        }
-
-        .bundle-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 12px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .bundle-card:hover .bundle-actions {
-            opacity: 1;
+        .btn-xs {
+            padding: 4px 8px;
+            font-size: 11px;
         }
 
         .editor-container {
-            display: none;
             background: white;
             border-radius: 8px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
@@ -179,6 +130,7 @@
 
         .search-section {
             margin-bottom: 20px;
+            position: relative;
         }
 
         .search-box {
@@ -203,6 +155,45 @@
             border-radius: 6px;
             cursor: pointer;
             font-size: 14px;
+        }
+
+        .suggestions-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+        }
+
+        .suggestion-item {
+            padding: 10px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+
+        .suggestion-item:hover {
+            background: #f0f8ff;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-type {
+            font-size: 11px;
+            padding: 1px 4px;
+            border-radius: 2px;
+            background: #ecf0f1;
+            color: #6c757d;
+            margin-left: 6px;
         }
 
         .add-step-btn {
@@ -322,14 +313,14 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
         }
 
         .step-card {
             background: white;
             border-radius: 8px;
-            padding: 20px;
+            padding: 16px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
             border-left: 4px solid #3498db;
         }
@@ -338,8 +329,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
             border-bottom: 1px solid #e9ecef;
         }
 
@@ -357,22 +348,24 @@
         .nodes-container {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
         .node-card {
             border: 1px solid #e9ecef;
             border-radius: 6px;
-            padding: 12px;
+            padding: 10px;
             background: #fafafa;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
         .node-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
         }
 
         .node-title {
@@ -383,57 +376,88 @@
 
         .node-actions {
             display: flex;
-            gap: 4px;
-        }
-
-        .params-container {
-            margin-bottom: 8px;
-        }
-
-        .param-row {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 8px;
+            gap: 6px;
             align-items: center;
         }
 
+        .node-status {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .status-pending { 
+            background: #fff3cd; 
+            color: #856404; 
+        }
+        .status-running { 
+            background: #cce7ff; 
+            color: #004085; 
+        }
+        .status-success { 
+            background: #d4edda; 
+            color: #155724; 
+        }
+        .status-failed { 
+            background: #f8d7da; 
+            color: #721c24; 
+        }
+
+        .node-params {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .param-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: #6c757d;
+        }
+
         .param-label {
-            min-width: 100px;
             font-weight: 500;
             color: #2c3e50;
-            font-size: 13px;
         }
 
-        .config-input, .config-select {
-            flex: 1;
-            padding: 6px 10px;
+        .config-select {
+            padding: 3px 6px;
             border: 1px solid #ddd;
             border-radius: 4px;
-            font-size: 13px;
+            font-size: 11px;
+            background: white;
         }
 
-        .config-readonly {
-            background: #f8f9fa;
-            color: #6c757d;
-            border: 1px solid #e9ecef;
-            cursor: not-allowed;
+        .remove-param-btn {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .add-param-section {
-            margin-top: 8px;
-            padding: 8px;
-            background: #f8f9fa;
-            border-radius: 4px;
-            border: 1px dashed #dee2e6;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            margin-top: 4px;
         }
 
         .param-type-select {
-            width: 120px;
-            padding: 4px 8px;
+            padding: 4px 6px;
             border: 1px solid #ddd;
             border-radius: 4px;
-            font-size: 12px;
-            margin-right: 8px;
+            font-size: 11px;
         }
 
         .add-param-btn {
@@ -443,19 +467,19 @@
             padding: 4px 8px;
             border-radius: 4px;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 11px;
         }
 
         .add-node-btn {
             background: #f8f9fa;
             border: 1px dashed #dee2e6;
-            padding: 10px;
+            padding: 8px;
             border-radius: 6px;
             cursor: pointer;
             text-align: center;
             color: #6c757d;
             transition: all 0.3s ease;
-            font-size: 13px;
+            font-size: 12px;
         }
 
         .add-node-btn:hover {
@@ -465,8 +489,8 @@
         }
 
         .execution-results {
-            margin-top: 16px;
-            padding: 12px;
+            margin-top: 12px;
+            padding: 10px;
             background: #f8f9fa;
             border-radius: 6px;
             border-left: 4px solid #3498db;
@@ -475,25 +499,20 @@
 
         .results-title {
             font-weight: 600;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             color: #2c3e50;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .result-item {
-            padding: 6px 8px;
-            margin-bottom: 4px;
+            padding: 4px 6px;
+            margin-bottom: 3px;
             background: white;
             border-radius: 4px;
             font-family: 'Monaco', 'Menlo', monospace;
-            font-size: 11px;
+            font-size: 10px;
             border-left: 3px solid #27ae60;
         }
-
-        .status-pending { color: #f39c12; }
-        .status-running { color: #3498db; }
-        .status-success { color: #27ae60; }
-        .status-failed { color: #e74c3c; }
 
         .empty-state {
             text-align: center;
@@ -518,33 +537,12 @@
 </head>
 <body>
     <div class="container">
-        <div id="bundleListView">
-            <div class="header">
-                <h1>Operation Tool</h1>
-                <div class="action-buttons">
-                    <button class="btn btn-primary" onclick="showEditor()">
-                        Create New Bundle
-                    </button>
-                </div>
-            </div>
-
-            <div class="bundle-list" id="bundleListContainer">
-                <!-- Bundles will be dynamically rendered here -->
-            </div>
-        </div>
-
         <div id="bundleEditorView" class="editor-container">
             <div class="editor-header">
-                <h2 id="editorTitle">Create New Bundle</h2>
+                <h2 id="editorTitle">Workflow Orchestrator</h2>
                 <div class="action-buttons">
-                    <button class="btn btn-secondary" onclick="showBundleList()">
-                        Back to Bundles
-                    </button>
-                    <button class="btn btn-success" onclick="saveBundle()">
-                        Save Bundle
-                    </button>
-                    <button class="btn btn-primary" onclick="runWorkflow()">
-                        Run Workflow
+                    <button class="btn btn-primary" onclick="runBundle()">
+                        Run All
                     </button>
                 </div>
             </div>
@@ -557,6 +555,7 @@
                                    placeholder="Search for nodes (e.g., report1, xxxx1_1.py)">
                             <button class="search-btn" onclick="searchLineage()">Search</button>
                         </div>
+                        <div class="suggestions-dropdown" id="suggestionsDropdown"></div>
                         <button class="add-step-btn" id="addStepBtn" disabled onclick="addStepFromSelection()">
                             Add Step
                         </button>
@@ -583,32 +582,181 @@
     </div>
 
     <script>
-        // 简化的血缘数据 - 只使用您提供的例子
+        // 扩展的血缘数据 - 添加了更多示例
         const lineageData = {
             "report1": {
                 type: "tableau",
                 upstream: ["xxxx1_1.py", "xxxx1_2.py", "xxxx_spark_job_1_1", "xxxx_spark_job_1_2"],
+                downstream: [],
                 description: "Daily sales dashboard"
             },
             "xxxx1_1.py": {
                 type: "python",
-                upstream: [],
+                upstream: ["raw_data_extract_1", "data_validation_1"],
+                downstream: ["report1"],
                 description: "Data transformation script 1.1"
             },
             "xxxx1_2.py": {
                 type: "python", 
-                upstream: [],
+                upstream: ["raw_data_extract_2", "data_validation_2"],
+                downstream: ["report1"],
                 description: "Data transformation script 1.2"
             },
             "xxxx_spark_job_1_1": {
                 type: "spark",
-                upstream: [],
+                upstream: ["hive_table_1", "hdfs_data_1"],
+                downstream: ["report1"],
                 description: "Spark processing job 1.1"
             },
             "xxxx_spark_job_1_2": {
                 type: "spark",
-                upstream: [],
+                upstream: ["hive_table_2", "hdfs_data_2"],
+                downstream: ["report1"],
                 description: "Spark processing job 1.2"
+            },
+            "raw_data_extract_1": {
+                type: "sql",
+                upstream: ["source_db_table_1"],
+                downstream: ["xxxx1_1.py"],
+                description: "Raw data extraction from source 1"
+            },
+            "raw_data_extract_2": {
+                type: "sql",
+                upstream: ["source_db_table_2"],
+                downstream: ["xxxx1_2.py"],
+                description: "Raw data extraction from source 2"
+            },
+            "data_validation_1": {
+                type: "python",
+                upstream: ["raw_data_extract_1"],
+                downstream: ["xxxx1_1.py"],
+                description: "Data validation script 1"
+            },
+            "data_validation_2": {
+                type: "python",
+                upstream: ["raw_data_extract_2"],
+                downstream: ["xxxx1_2.py"],
+                description: "Data validation script 2"
+            },
+            "hive_table_1": {
+                type: "hive",
+                upstream: ["hdfs_data_1"],
+                downstream: ["xxxx_spark_job_1_1"],
+                description: "Hive table for analytics 1"
+            },
+            "hive_table_2": {
+                type: "hive",
+                upstream: ["hdfs_data_2"],
+                downstream: ["xxxx_spark_job_1_2"],
+                description: "Hive table for analytics 2"
+            },
+            "hdfs_data_1": {
+                type: "hdfs",
+                upstream: [],
+                downstream: ["hive_table_1", "xxxx_spark_job_1_1"],
+                description: "HDFS raw data storage 1"
+            },
+            "hdfs_data_2": {
+                type: "hdfs",
+                upstream: [],
+                downstream: ["hive_table_2", "xxxx_spark_job_1_2"],
+                description: "HDFS raw data storage 2"
+            },
+            "source_db_table_1": {
+                type: "database",
+                upstream: [],
+                downstream: ["raw_data_extract_1"],
+                description: "Source database table 1"
+            },
+            "source_db_table_2": {
+                type: "database",
+                upstream: [],
+                downstream: ["raw_data_extract_2"],
+                description: "Source database table 2"
+            },
+            "report2": {
+                type: "tableau",
+                upstream: ["xxxx2_1.py", "xxxx2_2.py", "xxxx_spark_job_2_1"],
+                downstream: [],
+                description: "Customer analytics dashboard"
+            },
+            "xxxx2_1.py": {
+                type: "python",
+                upstream: ["customer_data_extract", "data_cleaning_2"],
+                downstream: ["report2"],
+                description: "Customer analytics script 2.1"
+            },
+            "xxxx2_2.py": {
+                type: "python",
+                upstream: ["behavior_data_extract", "data_cleaning_3"],
+                downstream: ["report2"],
+                description: "Behavior analytics script 2.2"
+            },
+            "xxxx_spark_job_2_1": {
+                type: "spark",
+                upstream: ["customer_hive_table", "behavior_hive_table"],
+                downstream: ["report2"],
+                description: "Spark customer analytics job"
+            },
+            "customer_data_extract": {
+                type: "sql",
+                upstream: ["customer_source_table"],
+                downstream: ["xxxx2_1.py"],
+                description: "Customer data extraction"
+            },
+            "behavior_data_extract": {
+                type: "sql",
+                upstream: ["behavior_source_table"],
+                downstream: ["xxxx2_2.py"],
+                description: "Behavior data extraction"
+            },
+            "data_cleaning_2": {
+                type: "python",
+                upstream: ["customer_data_extract"],
+                downstream: ["xxxx2_1.py"],
+                description: "Customer data cleaning"
+            },
+            "data_cleaning_3": {
+                type: "python",
+                upstream: ["behavior_data_extract"],
+                downstream: ["xxxx2_2.py"],
+                description: "Behavior data cleaning"
+            },
+            "customer_hive_table": {
+                type: "hive",
+                upstream: ["customer_hdfs_data"],
+                downstream: ["xxxx_spark_job_2_1"],
+                description: "Customer data hive table"
+            },
+            "behavior_hive_table": {
+                type: "hive",
+                upstream: ["behavior_hdfs_data"],
+                downstream: ["xxxx_spark_job_2_1"],
+                description: "Behavior data hive table"
+            },
+            "customer_hdfs_data": {
+                type: "hdfs",
+                upstream: [],
+                downstream: ["customer_hive_table"],
+                description: "Customer HDFS data"
+            },
+            "behavior_hdfs_data": {
+                type: "hdfs",
+                upstream: [],
+                downstream: ["behavior_hive_table"],
+                description: "Behavior HDFS data"
+            },
+            "customer_source_table": {
+                type: "database",
+                upstream: [],
+                downstream: ["customer_data_extract"],
+                description: "Customer source table"
+            },
+            "behavior_source_table": {
+                type: "database",
+                upstream: [],
+                downstream: ["behavior_data_extract"],
+                description: "Behavior source table"
             }
         };
 
@@ -631,84 +779,121 @@
         };
 
         let currentBundle = {
-            id: null,
-            name: "New Bundle",
+            id: 'bundle_' + Date.now(),
+            name: "Workflow Bundle",
             steps: [],
             selectedNode: null
         };
-
-        let savedBundles = [];
-
-        function showBundleList() {
-            document.getElementById('bundleListView').style.display = 'block';
-            document.getElementById('bundleEditorView').style.display = 'none';
-            renderBundleList();
-        }
-
-        function showEditor() {
-            document.getElementById('bundleListView').style.display = 'none';
-            document.getElementById('bundleEditorView').style.display = 'block';
-            currentBundle = { 
-                id: 'bundle_' + Date.now(),
-                name: "New Bundle", 
-                steps: [], 
-                selectedNode: null 
-            };
-            updateEditorTitle();
-            renderSteps();
-        }
 
         function updateEditorTitle() {
             document.getElementById('editorTitle').textContent = currentBundle.name;
         }
 
-        function renderBundleList() {
-            const container = document.getElementById('bundleListContainer');
-            if (savedBundles.length === 0) {
-                container.innerHTML = '<div class="empty-state"><h3>No Bundles Created</h3><p>Create your first workflow bundle to get started</p></div>';
+        // 模糊搜索函数
+        function fuzzySearch(query, data) {
+            if (!query) return [];
+            
+            const results = [];
+            const lowercaseQuery = query.toLowerCase();
+            
+            for (const [key, value] of Object.entries(data)) {
+                // 检查节点名称是否匹配
+                if (key.toLowerCase().includes(lowercaseQuery)) {
+                    results.push({
+                        name: key,
+                        type: value.type,
+                        description: value.description
+                    });
+                }
+            }
+            
+            return results;
+        }
+
+        // 显示搜索建议
+        function showSuggestions(query) {
+            const dropdown = document.getElementById('suggestionsDropdown');
+            
+            if (!query) {
+                dropdown.style.display = 'none';
                 return;
             }
             
-            container.innerHTML = savedBundles.map(bundle => `
-                <div class="bundle-card">
-                    <div class="bundle-title">${bundle.name}</div>
-                    <div class="bundle-description">${bundle.description}</div>
-                    <div class="bundle-meta">
-                        <span>${bundle.steps?.length || 0} steps</span>
-                        <span>Last run: ${bundle.lastRun || 'Never'}</span>
-                    </div>
-                    <div class="bundle-actions">
-                        <button class="btn btn-success btn-sm" onclick="runBundle('${bundle.id}')">Run</button>
-                        <button class="btn btn-secondary btn-sm" onclick="editBundle('${bundle.id}')">Edit</button>
-                        <button class="btn btn-danger btn-sm" onclick="deleteBundle('${bundle.id}')">Delete</button>
-                    </div>
+            const suggestions = fuzzySearch(query, lineageData);
+            
+            if (suggestions.length === 0) {
+                dropdown.style.display = 'none';
+                return;
+            }
+            
+            dropdown.innerHTML = suggestions.map(suggestion => `
+                <div class="suggestion-item" onclick="selectSuggestion('${suggestion.name}')">
+                    ${suggestion.name}
+                    <span class="suggestion-type">${suggestion.type}</span>
+                    <div style="font-size: 11px; color: #6c757d; margin-top: 2px;">${suggestion.description}</div>
                 </div>
             `).join('');
+            
+            dropdown.style.display = 'block';
         }
 
-        function editBundle(bundleId) {
-            const bundle = savedBundles.find(b => b.id === bundleId);
-            if (bundle) {
-                currentBundle = JSON.parse(JSON.stringify(bundle));
-                showEditor();
-                updateEditorTitle();
-                renderSteps();
-            }
+        // 选择建议项
+        function selectSuggestion(nodeName) {
+            document.getElementById('searchInput').value = nodeName;
+            document.getElementById('suggestionsDropdown').style.display = 'none';
+            searchLineage();
         }
 
-        function runBundle(bundleId) {
-            const bundle = savedBundles.find(b => b.id === bundleId);
-            if (bundle) {
-                alert(`Running bundle: ${bundle.name}\n\nExecution started. Check logs for progress.`);
+        // 获取节点的完整上下游关系
+        function getFullLineage(nodeName) {
+            if (!lineageData[nodeName]) return null;
+            
+            const node = lineageData[nodeName];
+            const upstream = [...node.upstream];
+            const downstream = [...node.downstream];
+            
+            // 递归获取上游的上游
+            function getAllUpstream(nodeName, visited = new Set()) {
+                if (visited.has(nodeName)) return;
+                visited.add(nodeName);
+                
+                const currentNode = lineageData[nodeName];
+                if (!currentNode) return;
+                
+                currentNode.upstream.forEach(upNode => {
+                    if (!upstream.includes(upNode)) {
+                        upstream.push(upNode);
+                    }
+                    getAllUpstream(upNode, visited);
+                });
             }
-        }
-
-        function deleteBundle(bundleId) {
-            const bundle = savedBundles.find(b => b.id === bundleId);
-            if (bundle && confirm(`Are you sure you want to delete "${bundle.name}"?`)) {
-                savedBundles = savedBundles.filter(b => b.id !== bundleId);
-                renderBundleList();
+            
+            // 递归获取下游的下游
+            function getAllDownstream(nodeName, visited = new Set()) {
+                if (visited.has(nodeName)) return;
+                visited.add(nodeName);
+                
+                const currentNode = lineageData[nodeName];
+                if (!currentNode) return;
+                
+                currentNode.downstream.forEach(downNode => {
+                    if (!downstream.includes(downNode)) {
+                        downstream.push(downNode);
+                    }
+                    getAllDownstream(downNode, visited);
+                });
             }
+            
+            getAllUpstream(nodeName);
+            getAllDownstream(nodeName);
+            
+            return {
+                node: nodeName,
+                type: node.type,
+                description: node.description,
+                upstream: [...new Set(upstream)].sort(),
+                downstream: [...new Set(downstream)].sort()
+            };
         }
 
         function searchLineage() {
@@ -721,18 +906,18 @@
                 return;
             }
 
-            if (lineageData[searchTerm]) {
-                const node = lineageData[searchTerm];
-                
+            const fullLineage = getFullLineage(searchTerm);
+            
+            if (fullLineage) {
                 resultsContainer.innerHTML = `
                     <div class="lineage-visualization">
-                        <div class="lineage-title">Lineage for: ${searchTerm}</div>
+                        <div class="lineage-title">Lineage for: ${searchTerm} <span class="node-type">${fullLineage.type}</span></div>
                         <div class="lineage-flow">
-                            ${node.upstream.length > 0 ? `
+                            ${fullLineage.upstream.length > 0 ? `
                                 <div class="lineage-level">
                                     <div class="level-label">Upstream</div>
                                     <div class="level-nodes">
-                                        ${node.upstream.map(upNode => `
+                                        ${fullLineage.upstream.map(upNode => `
                                             <div class="lineage-node" onclick="selectNode('${upNode}')">
                                                 ${upNode}
                                                 <span class="node-type">${lineageData[upNode]?.type}</span>
@@ -748,10 +933,25 @@
                                 <div class="level-nodes">
                                     <div class="lineage-node target" onclick="selectNode('${searchTerm}')">
                                         ${searchTerm}
-                                        <span class="node-type">${node.type}</span>
+                                        <span class="node-type">${fullLineage.type}</span>
                                     </div>
                                 </div>
                             </div>
+                            
+                            ${fullLineage.downstream.length > 0 ? `
+                                <div class="flow-arrow">↓</div>
+                                <div class="lineage-level">
+                                    <div class="level-label">Downstream</div>
+                                    <div class="level-nodes">
+                                        ${fullLineage.downstream.map(downNode => `
+                                            <div class="lineage-node" onclick="selectNode('${downNode}')">
+                                                ${downNode}
+                                                <span class="node-type">${lineageData[downNode]?.type}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
                         </div>
                     </div>
                 `;
@@ -855,8 +1055,6 @@
             const original = currentBundle.steps[stepIndex].nodes[nodeIndex];
             const duplicate = JSON.parse(JSON.stringify(original));
             duplicate.id = 'node_' + Date.now();
-            // 移除无意义的_copy后缀，使用序号
-            const nodeCount = currentBundle.steps[stepIndex].nodes.length;
             duplicate.nodeName = original.nodeName;
             currentBundle.steps[stepIndex].nodes.splice(nodeIndex + 1, 0, duplicate);
             renderSteps();
@@ -877,6 +1075,108 @@
             renderSteps();
         }
 
+        function runNode(stepIndex, nodeIndex) {
+            const node = currentBundle.steps[stepIndex].nodes[nodeIndex];
+            
+            // 更新状态为运行中
+            node.status = 'running';
+            renderSteps();
+            
+            // 模拟执行过程
+            setTimeout(() => {
+                // 随机成功或失败
+                node.status = Math.random() > 0.2 ? 'success' : 'failed';
+                renderSteps();
+                
+                // 显示执行结果
+                alert(`Node "${node.nodeName}" execution ${node.status === 'success' ? 'succeeded' : 'failed'}`);
+            }, 1500);
+        }
+
+        function runStep(stepIndex) {
+            const step = currentBundle.steps[stepIndex];
+            
+            // 更新所有节点状态为运行中
+            step.nodes.forEach(node => {
+                node.status = 'running';
+            });
+            renderSteps();
+            
+            // 模拟执行过程
+            let completedNodes = 0;
+            
+            step.nodes.forEach((node, nodeIndex) => {
+                setTimeout(() => {
+                    // 随机成功或失败
+                    node.status = Math.random() > 0.2 ? 'success' : 'failed';
+                    renderSteps();
+                    
+                    completedNodes++;
+                    
+                    // 当所有节点执行完成时显示结果
+                    if (completedNodes === step.nodes.length) {
+                        const allSuccess = step.nodes.every(n => n.status === 'success');
+                        alert(`Step ${stepIndex + 1} execution ${allSuccess ? 'succeeded' : 'completed with some failures'}`);
+                    }
+                }, 1000 + (nodeIndex * 500));
+            });
+        }
+
+        function runBundle() {
+            if (currentBundle.steps.length === 0) {
+                alert('Please add at least one step to run');
+                return;
+            }
+
+            if (!confirm(`Run workflow "${currentBundle.name}"?`)) return;
+
+            // 重置所有节点状态
+            currentBundle.steps.forEach(step => {
+                step.nodes.forEach(node => {
+                    node.status = 'running';
+                });
+            });
+            renderSteps();
+
+            // 模拟执行过程
+            let completedSteps = 0;
+            
+            currentBundle.steps.forEach((step, stepIndex) => {
+                setTimeout(() => {
+                    // 执行当前step的所有节点
+                    let completedNodes = 0;
+                    
+                    step.nodes.forEach((node, nodeIndex) => {
+                        setTimeout(() => {
+                            // 随机成功或失败
+                            node.status = Math.random() > 0.2 ? 'success' : 'failed';
+                            renderSteps();
+                            
+                            completedNodes++;
+                            
+                            // 当step的所有节点执行完成时
+                            if (completedNodes === step.nodes.length) {
+                                completedSteps++;
+                                
+                                // 当所有step执行完成时显示结果
+                                if (completedSteps === currentBundle.steps.length) {
+                                    const allSuccess = currentBundle.steps.every(s => 
+                                        s.nodes.every(n => n.status === 'success')
+                                    );
+                                    
+                                    if (allSuccess) {
+                                        alert('✅ Workflow completed successfully!');
+                                    } else {
+                                        alert('⚠️ Workflow completed with some failures');
+                                    }
+                                }
+                            }
+                        }, 500 + (nodeIndex * 300));
+                    });
+                }, stepIndex * 2000);
+            });
+        }
+
         function renderSteps() {
             const container = document.getElementById('stepsContainer');
             
@@ -885,12 +1185,18 @@
                 return;
             }
 
-            container.innerHTML = currentBundle.steps.map((step, stepIndex) => `
+            container.innerHTML = currentBundle.steps.map((step, stepIndex) => {
+                return `
                 <div class="step-card">
                     <div class="step-header">
                         <div class="step-title">Step ${stepIndex + 1}</div>
                         <div class="step-actions">
-                            <button class="btn btn-danger btn-sm" onclick="removeStep(${stepIndex})">Remove Step</button>
+                            <button class="btn btn-success btn-sm" onclick="runStep(${stepIndex})">
+                                Run All
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="removeStep(${stepIndex})">
+                                Remove Step
+                            </button>
                         </div>
                     </div>
                     
@@ -902,48 +1208,46 @@
                             return `
                                 <div class="node-card" data-step="${stepIndex}" data-node="${nodeIndex}">
                                     <div class="node-header">
-                                        <div class="node-title">${node.nodeName}</div>
+                                        <div class="node-title">${node.nodeName} <span style="font-weight: normal; color: #6c757d; font-size: 12px;">(${node.params.type})</span></div>
                                         <div class="node-actions">
-                                            <button class="btn btn-secondary btn-sm" onclick="duplicateNode(${stepIndex}, ${nodeIndex})">Duplicate</button>
-                                            <button class="btn btn-danger btn-sm" onclick="removeNode(${stepIndex}, ${nodeIndex})">Remove</button>
+                                            <span class="node-status status-${node.status}">${node.status.toUpperCase()}</span>
+                                            <button class="btn btn-primary btn-xs" onclick="runNode(${stepIndex}, ${nodeIndex})">
+                                                Run
+                                            </button>
+                                            <button class="btn btn-secondary btn-xs" onclick="duplicateNode(${stepIndex}, ${nodeIndex})">
+                                                Duplicate
+                                            </button>
+                                            <button class="btn btn-danger btn-xs" onclick="removeNode(${stepIndex}, ${nodeIndex})">
+                                                Remove
+                                            </button>
                                         </div>
                                     </div>
                                     
-                                    <div class="params-container">
-                                        <!-- Type放在第一行 -->
-                                        <div class="param-row">
-                                            <span class="param-label">Type:</span>
-                                            <input type="text" class="config-input config-readonly" value="${node.params.type}" readonly>
-                                        </div>
-                                        <div class="param-row">
-                                            <span class="param-label">File Name:</span>
-                                            <input type="text" class="config-input config-readonly" value="${node.params.fileName}" readonly>
-                                        </div>
-                                        
+                                    <div class="node-params">
                                         ${customParams.map(([key, value]) => `
-                                            <div class="param-row">
+                                            <div class="param-item">
                                                 <span class="param-label">${parameterTypes[key]?.label || key}:</span>
                                                 <select class="config-select" onchange="updateNodeParam(${stepIndex}, ${nodeIndex}, '${key}', this.value)">
                                                     ${parameterTypes[key].values.map(opt => 
                                                         `<option value="${opt}" ${opt === value ? 'selected' : ''}>${opt}</option>`
                                                     ).join('')}
                                                 </select>
-                                                <button class="btn btn-danger btn-sm" onclick="removeParameter(${stepIndex}, ${nodeIndex}, '${key}')">Remove</button>
+                                                <button class="remove-param-btn" onclick="removeParameter(${stepIndex}, ${nodeIndex}, '${key}')">×</button>
                                             </div>
                                         `).join('')}
+                                        
+                                        ${availableParams.length > 0 ? `
+                                        <div class="add-param-section">
+                                            <select class="param-type-select">
+                                                <option value="">Add Parameter</option>
+                                                ${availableParams.map(key => 
+                                                    `<option value="${key}">${parameterTypes[key].label}</option>`
+                                                ).join('')}
+                                            </select>
+                                            <button class="add-param-btn" onclick="addParameter(${stepIndex}, ${nodeIndex})">Add</button>
+                                        </div>
+                                        ` : ''}
                                     </div>
-                                    
-                                    ${availableParams.length > 0 ? `
-                                    <div class="add-param-section">
-                                        <select class="param-type-select">
-                                            <option value="">Add Parameter</option>
-                                            ${availableParams.map(key => 
-                                                `<option value="${key}">${parameterTypes[key].label}</option>`
-                                            ).join('')}
-                                        </select>
-                                        <button class="add-param-btn" onclick="addParameter(${stepIndex}, ${nodeIndex})">Add</button>
-                                    </div>
-                                    ` : ''}
                                 </div>
                             `;
                         }).join('')}
@@ -952,109 +1256,30 @@
                             + Add Node to this Step
                         </div>
                     </div>
-                    
-                    <div class="execution-results" id="results-${stepIndex}" style="display: none;">
-                        <div class="results-title">Execution Results</div>
-                        ${step.nodes.map(node => `
-                            <div class="result-item">
-                                ${node.nodeName}: <span class="status-${node.status}">${node.status.toUpperCase()}</span>
-                            </div>
-                        `).join('')}
-                    </div>
                 </div>
-            `).join('');
-        }
-
-        function saveBundle() {
-            if (currentBundle.steps.length === 0) {
-                alert('Please add at least one step before saving');
-                return;
-            }
-
-            const name = prompt('Enter bundle name:', currentBundle.name) || currentBundle.name;
-            currentBundle.name = name;
-            currentBundle.description = `Workflow with ${currentBundle.steps.length} steps`;
-            currentBundle.lastRun = 'Never';
-            
-            const existingIndex = savedBundles.findIndex(b => b.id === currentBundle.id);
-            if (existingIndex >= 0) {
-                savedBundles[existingIndex] = JSON.parse(JSON.stringify(currentBundle));
-            } else {
-                savedBundles.push(JSON.parse(JSON.stringify(currentBundle)));
-            }
-            
-            updateEditorTitle();
-            alert(`Bundle "${name}" saved successfully!`);
-            showBundleList();
-        }
-
-        function runWorkflow() {
-            if (currentBundle.steps.length === 0) {
-                alert('Please add at least one step to run');
-                return;
-            }
-
-            if (!confirm(`Run workflow "${currentBundle.name}"?`)) return;
-
-            document.querySelectorAll('.execution-results').forEach(el => {
-                el.style.display = 'none';
-            });
-
-            currentBundle.steps.forEach(step => {
-                step.nodes.forEach(node => {
-                    node.status = 'pending';
-                });
-            });
-            renderSteps();
-
-            alert('Workflow execution started!');
-
-            let stepIndex = 0;
-            
-            function executeNextStep() {
-                if (stepIndex >= currentBundle.steps.length) {
-                    const allSuccess = currentBundle.steps.every(step => 
-                        step.nodes.every(node => node.status === 'success')
-                    );
-                    
-                    if (allSuccess) {
-                        alert('✅ Workflow completed successfully!');
-                    } else {
-                        alert('⚠️ Workflow completed with some failures');
-                    }
-                    return;
-                }
-
-                const step = currentBundle.steps[stepIndex];
-                const resultsElement = document.getElementById(`results-${stepIndex}`);
-                
-                if (resultsElement) {
-                    resultsElement.style.display = 'block';
-                }
-
-                step.nodes.forEach(node => {
-                    node.status = 'running';
-                });
-                renderSteps();
-
-                setTimeout(() => {
-                    step.nodes.forEach(node => {
-                        node.status = Math.random() > 0.2 ? 'success' : 'failed';
-                    });
-                    renderSteps();
-
-                    stepIndex++;
-                    executeNextStep();
-                }, 2000);
-            }
-
-            executeNextStep();
+                `;
+            }).join('');
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            renderBundleList();
-            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            updateEditorTitle();
+            
+            // 搜索框事件监听
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('keypress', function(e) {
                 if (e.key === 'Enter') searchLineage();
+            });
+            
+            // 输入时显示搜索建议
+            searchInput.addEventListener('input', function() {
+                showSuggestions(this.value);
+            });
+            
+            // 点击页面其他地方时隐藏建议
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.search-section')) {
+                    document.getElementById('suggestionsDropdown').style.display = 'none';
+                }
             });
         });
     </script>
