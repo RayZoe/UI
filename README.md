@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Workflow Orchestrator - Big Data Platform</title>
     <style>
+        /* 样式保持不变，为了简洁省略 */
         * {
             margin: 0;
             padding: 0;
@@ -120,17 +121,18 @@
             height: 70vh;
         }
 
-        .lineage-panel {
+        .jobs-panel {
             width: 400px;
             background: #f8f9fa;
             border-right: 1px solid #e9ecef;
             padding: 20px;
             overflow-y: auto;
+            display: flex;
+            flex-direction: column;
         }
 
         .search-section {
             margin-bottom: 20px;
-            position: relative;
         }
 
         .search-box {
@@ -147,156 +149,83 @@
             font-size: 14px;
         }
 
-        .search-btn {
-            padding: 10px 16px;
-            background: #3498db;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .suggestions-dropdown {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            max-height: 200px;
-            overflow-y: auto;
-            z-index: 100;
-            display: none;
-        }
-
-        .suggestion-item {
-            padding: 10px 12px;
-            cursor: pointer;
-            border-bottom: 1px solid #f0f0f0;
-            font-size: 14px;
-        }
-
-        .suggestion-item:hover {
-            background: #f0f8ff;
-        }
-
-        .suggestion-item:last-child {
-            border-bottom: none;
-        }
-
-        .suggestion-type {
-            font-size: 11px;
-            padding: 1px 4px;
-            border-radius: 2px;
-            background: #ecf0f1;
-            color: #6c757d;
-            margin-left: 6px;
-        }
-
-        .add-step-btn {
-            width: 100%;
-            padding: 12px;
-            background: #27ae60;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 500;
-            margin-bottom: 16px;
-            transition: background 0.3s ease;
-            font-size: 14px;
-        }
-
-        .add-step-btn:hover {
-            background: #219a52;
-        }
-
-        .add-step-btn:disabled {
-            background: #bdc3c7;
-            cursor: not-allowed;
-        }
-
-        .lineage-visualization {
-            background: white;
-            border-radius: 8px;
-            padding: 16px;
-            border: 1px solid #e9ecef;
-        }
-
-        .lineage-title {
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: #2c3e50;
-            font-size: 14px;
-        }
-
-        .lineage-flow {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .lineage-level {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .level-label {
-            font-size: 12px;
-            color: #6c757d;
-            font-weight: 500;
-        }
-
-        .level-nodes {
+        .filter-section {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
+            margin-bottom: 16px;
         }
 
-        .lineage-node {
-            padding: 8px 12px;
+        .filter-btn {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
             background: white;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .jobs-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .job-item {
+            padding: 12px;
             border: 1px solid #e9ecef;
             border-radius: 6px;
-            font-size: 12px;
+            margin-bottom: 8px;
+            background: white;
             cursor: pointer;
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
-            gap: 6px;
-            max-width: 100%;
+            gap: 10px;
         }
 
-        .lineage-node:hover {
+        .job-item:hover {
             border-color: #3498db;
             background: #f0f8ff;
         }
 
-        .lineage-node.selected {
+        .job-item.selected {
             border-color: #27ae60;
             background: #f0fff4;
-            font-weight: 600;
         }
 
-        .lineage-node.target {
-            border-color: #e74c3c;
-            background: #fff0f0;
-            font-weight: 600;
+        .job-checkbox {
+            width: 16px;
+            height: 16px;
         }
 
-        .node-type {
-            font-size: 10px;
+        .job-info {
+            flex: 1;
+        }
+
+        .job-name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .job-type {
+            font-size: 11px;
             padding: 2px 6px;
             border-radius: 4px;
             font-weight: 500;
+            display: inline-block;
         }
 
-        .type-tableau {
-            background: #9b59b6;
+        .type-spark {
+            background: #e67e22;
             color: white;
         }
 
@@ -305,9 +234,38 @@
             color: white;
         }
 
-        .type-spark {
-            background: #e67e22;
+        .type-mv {
+            background: #9b59b6;
             color: white;
+        }
+
+        .type-tableau {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .page-btn {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .page-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
         }
 
         .canvas-panel {
@@ -317,15 +275,15 @@
             background: #f8f9fa;
         }
 
-        .steps-container {
+        .batch-container {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 20px;
             max-width: 900px;
             margin: 0 auto;
         }
 
-        .step-card {
+        .batch-card {
             background: white;
             border-radius: 8px;
             padding: 16px;
@@ -333,22 +291,30 @@
             border-left: 4px solid #3498db;
         }
 
-        .step-header {
+        .batch-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
-            padding-bottom: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
             border-bottom: 1px solid #e9ecef;
         }
 
-        .step-title {
+        .batch-title {
             font-size: 16px;
             font-weight: 600;
             color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .step-actions {
+        .batch-checkbox {
+            width: 16px;
+            height: 16px;
+        }
+
+        .batch-actions {
             display: flex;
             gap: 6px;
         }
@@ -357,7 +323,6 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-bottom: 12px;
         }
 
         .node-card {
@@ -380,6 +345,14 @@
             font-weight: 600;
             color: #2c3e50;
             font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .node-checkbox {
+            width: 16px;
+            height: 16px;
         }
 
         .node-actions {
@@ -390,26 +363,36 @@
 
         .node-status {
             font-size: 11px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+            min-width: 70px;
+            text-align: center;
+            border: 1px solid;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        .status-pending { 
-            background: #fff3cd; 
-            color: #856404; 
+        .status-default {
+            background: #ffeb3b;
+            color: #8a6d3b;
+            border-color: #f0ad4e;
         }
+
         .status-running { 
-            background: #cce7ff; 
-            color: #004085; 
+            background: #2196f3;
+            color: white;
+            border-color: #1976d2;
         }
         .status-success { 
-            background: #d4edda; 
-            color: #155724; 
+            background: #4caf50;
+            color: white;
+            border-color: #388e3c;
         }
         .status-failed { 
-            background: #f8d7da; 
-            color: #721c24; 
+            background: #f44336;
+            color: white;
+            border-color: #d32f2f;
         }
 
         .node-params {
@@ -478,24 +461,6 @@
             font-size: 11px;
         }
 
-        .add-node-btn {
-            background: #f8f9fa;
-            border: 1px dashed #dee2e6;
-            padding: 8px;
-            border-radius: 6px;
-            cursor: pointer;
-            text-align: center;
-            color: #6c757d;
-            transition: all 0.3s ease;
-            font-size: 12px;
-        }
-
-        .add-node-btn:hover {
-            border-color: #3498db;
-            color: #3498db;
-            background: #f0f8ff;
-        }
-
         .empty-state {
             text-align: center;
             padding: 40px 20px;
@@ -511,10 +476,6 @@
         .empty-state p {
             font-size: 13px;
         }
-
-        .hidden {
-            display: none;
-        }
     </style>
 </head>
 <body>
@@ -523,39 +484,45 @@
             <div class="editor-header">
                 <h2 id="editorTitle">Workflow Orchestrator</h2>
                 <div class="action-buttons">
-                    <button class="btn btn-primary" onclick="runBundle()">
-                        Run All
+                    <button class="btn btn-secondary" onclick="selectAllJobs()">
+                        Select All Jobs
+                    </button>
+                    <button class="btn btn-primary" onclick="runSelectedJobs()">
+                        Run Selected Jobs
                     </button>
                 </div>
             </div>
 
             <div class="editor-content">
-                <div class="lineage-panel">
+                <div class="jobs-panel">
                     <div class="search-section">
                         <div class="search-box">
                             <input type="text" class="search-input" id="searchInput" 
-                                   placeholder="Search for nodes (e.g., report1, xxxx1_1.py)">
-                            <button class="search-btn" onclick="searchLineage()">Search</button>
+                                   placeholder="Search for jobs...">
                         </div>
-                        <div class="suggestions-dropdown" id="suggestionsDropdown"></div>
-                        <button class="add-step-btn" id="addStepBtn" disabled onclick="addStepFromSelection()">
-                            Add Step
-                        </button>
+                        <div class="filter-section">
+                            <button class="filter-btn active" data-type="all">All</button>
+                            <button class="filter-btn" data-type="spark">Spark Job</button>
+                            <button class="filter-btn" data-type="python">Python Job</button>
+                            <button class="filter-btn" data-type="mv">MV Job</button>
+                            <button class="filter-btn" data-type="tableau">Tableau Job</button>
+                        </div>
                     </div>
 
-                    <div id="lineageResults">
-                        <div class="empty-state">
-                            <h3>Search for Nodes</h3>
-                            <p>Enter a node name to discover lineage relationships</p>
-                        </div>
+                    <div class="jobs-list" id="jobsList">
+                        <!-- Jobs will be populated here -->
+                    </div>
+
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination will be populated here -->
                     </div>
                 </div>
 
                 <div class="canvas-panel">
-                    <div id="stepsContainer" class="steps-container">
+                    <div id="batchContainer" class="batch-container">
                         <div class="empty-state">
-                            <h3>No Steps Added Yet</h3>
-                            <p>Search for nodes in the lineage panel and add them as steps</p>
+                            <h3>No Job Selected</h3>
+                            <p>Select a job from the left panel to view its lineage</p>
                         </div>
                     </div>
                 </div>
@@ -564,8 +531,8 @@
     </div>
 
     <script>
-        // 简化的血缘数据 - 只保留tableau、python、spark类型
-        const lineageData = {
+        // 扩展的作业数据
+        const jobsData = {
             "report1": {
                 type: "tableau",
                 upstream: ["xxxx1_1.py", "xxxx1_2.py", "xxxx_spark_job_1_1", "xxxx_spark_job_1_2"],
@@ -574,25 +541,25 @@
             },
             "xxxx1_1.py": {
                 type: "python",
-                upstream: ["data_prep_1.py", "data_validation_1.py"],
+                upstream: ["data_prep_1.py"],
                 downstream: ["report1"],
                 description: "Data transformation script 1.1"
             },
             "xxxx1_2.py": {
                 type: "python", 
-                upstream: ["data_prep_2.py", "data_validation_2.py"],
+                upstream: ["data_prep_2.py"],
                 downstream: ["report1"],
                 description: "Data transformation script 1.2"
             },
             "xxxx_spark_job_1_1": {
                 type: "spark",
-                upstream: ["spark_etl_1.py", "spark_aggregation_1.py"],
+                upstream: ["spark_etl_1.py"],
                 downstream: ["report1"],
                 description: "Spark processing job 1.1"
             },
             "xxxx_spark_job_1_2": {
                 type: "spark",
-                upstream: ["spark_etl_2.py", "spark_aggregation_2.py"],
+                upstream: ["spark_etl_2.py"],
                 downstream: ["report1"],
                 description: "Spark processing job 1.2"
             },
@@ -608,18 +575,6 @@
                 downstream: ["xxxx1_2.py"],
                 description: "Data preparation script 2"
             },
-            "data_validation_1.py": {
-                type: "python",
-                upstream: [],
-                downstream: ["xxxx1_1.py"],
-                description: "Data validation script 1"
-            },
-            "data_validation_2.py": {
-                type: "python",
-                upstream: [],
-                downstream: ["xxxx1_2.py"],
-                description: "Data validation script 2"
-            },
             "spark_etl_1.py": {
                 type: "spark",
                 upstream: [],
@@ -631,78 +586,6 @@
                 upstream: [],
                 downstream: ["xxxx_spark_job_1_2"],
                 description: "Spark ETL job 2"
-            },
-            "spark_aggregation_1.py": {
-                type: "spark",
-                upstream: [],
-                downstream: ["xxxx_spark_job_1_1"],
-                description: "Spark aggregation job 1"
-            },
-            "spark_aggregation_2.py": {
-                type: "spark",
-                upstream: [],
-                downstream: ["xxxx_spark_job_1_2"],
-                description: "Spark aggregation job 2"
-            },
-            "report2": {
-                type: "tableau",
-                upstream: ["xxxx2_1.py", "xxxx2_2.py", "xxxx_spark_job_2_1"],
-                downstream: [],
-                description: "Customer analytics dashboard"
-            },
-            "xxxx2_1.py": {
-                type: "python",
-                upstream: ["customer_etl.py", "customer_cleaning.py"],
-                downstream: ["report2"],
-                description: "Customer analytics script 2.1"
-            },
-            "xxxx2_2.py": {
-                type: "python",
-                upstream: ["behavior_etl.py", "behavior_cleaning.py"],
-                downstream: ["report2"],
-                description: "Behavior analytics script 2.2"
-            },
-            "xxxx_spark_job_2_1": {
-                type: "spark",
-                upstream: ["customer_spark_job.py", "behavior_spark_job.py"],
-                downstream: ["report2"],
-                description: "Spark customer analytics job"
-            },
-            "customer_etl.py": {
-                type: "python",
-                upstream: [],
-                downstream: ["xxxx2_1.py"],
-                description: "Customer ETL script"
-            },
-            "customer_cleaning.py": {
-                type: "python",
-                upstream: [],
-                downstream: ["xxxx2_1.py"],
-                description: "Customer data cleaning"
-            },
-            "behavior_etl.py": {
-                type: "python",
-                upstream: [],
-                downstream: ["xxxx2_2.py"],
-                description: "Behavior ETL script"
-            },
-            "behavior_cleaning.py": {
-                type: "python",
-                upstream: [],
-                downstream: ["xxxx2_2.py"],
-                description: "Behavior data cleaning"
-            },
-            "customer_spark_job.py": {
-                type: "spark",
-                upstream: [],
-                downstream: ["xxxx_spark_job_2_1"],
-                description: "Customer Spark processing"
-            },
-            "behavior_spark_job.py": {
-                type: "spark",
-                upstream: [],
-                downstream: ["xxxx_spark_job_2_1"],
-                description: "Behavior Spark processing"
             }
         };
 
@@ -724,86 +607,236 @@
             }
         };
 
-        let currentBundle = {
-            id: 'bundle_' + Date.now(),
-            name: "Workflow Bundle",
-            steps: [],
-            selectedNode: null
-        };
+        let currentSelectedJob = null;
+        let currentFilter = "all";
+        let currentPage = 1;
+        const jobsPerPage = 10;
+        let selectedJobs = new Set();
 
-        function updateEditorTitle() {
-            document.getElementById('editorTitle').textContent = currentBundle.name;
+        // 存储复制的作业关系
+        let duplicatedJobs = {};
+
+        // 初始化页面
+        function initializePage() {
+            renderJobsList();
+            setupEventListeners();
         }
 
-        // 模糊搜索函数
-        function fuzzySearch(query, data) {
-            if (!query) return [];
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 搜索框输入事件
+            document.getElementById('searchInput').addEventListener('input', function() {
+                currentPage = 1;
+                renderJobsList();
+            });
+
+            // 筛选按钮点击事件
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.dataset.type;
+                    currentPage = 1;
+                    renderJobsList();
+                });
+            });
+        }
+
+        // 渲染作业列表
+        function renderJobsList() {
+            const jobsList = document.getElementById('jobsList');
+            const pagination = document.getElementById('pagination');
             
-            const results = [];
-            const lowercaseQuery = query.toLowerCase();
-            
-            for (const [key, value] of Object.entries(data)) {
-                // 检查节点名称是否匹配
-                if (key.toLowerCase().includes(lowercaseQuery)) {
-                    results.push({
-                        name: key,
-                        type: value.type,
-                        description: value.description
-                    });
+            // 过滤作业
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            let filteredJobs = Object.entries(jobsData).filter(([name, job]) => {
+                const matchesSearch = name.toLowerCase().includes(searchTerm) || 
+                                    job.description.toLowerCase().includes(searchTerm);
+                const matchesFilter = currentFilter === 'all' || job.type === currentFilter;
+                return matchesSearch && matchesFilter;
+            });
+
+            // 分页
+            const totalPages = Math.ceil(filteredJobs.length / jobsPerPage);
+            const startIndex = (currentPage - 1) * jobsPerPage;
+            const paginatedJobs = filteredJobs.slice(startIndex, startIndex + jobsPerPage);
+
+            // 渲染作业列表
+            if (paginatedJobs.length === 0) {
+                jobsList.innerHTML = '<div class="empty-state"><h3>No Jobs Found</h3><p>Try adjusting your search or filter</p></div>';
+            } else {
+                jobsList.innerHTML = paginatedJobs.map(([name, job]) => `
+                    <div class="job-item ${currentSelectedJob === name ? 'selected' : ''}" onclick="selectJob('${name}')">
+                        <div class="job-info">
+                            <div class="job-name">${name}</div>
+                            <span class="job-type type-${job.type}">${job.type} job</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // 渲染分页
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+            } else {
+                let paginationHTML = '';
+                for (let i = 1; i <= totalPages; i++) {
+                    paginationHTML += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
                 }
+                pagination.innerHTML = paginationHTML;
             }
-            
-            return results;
         }
 
-        // 显示搜索建议
-        function showSuggestions(query) {
-            const dropdown = document.getElementById('suggestionsDropdown');
-            
-            if (!query) {
-                dropdown.style.display = 'none';
-                return;
-            }
-            
-            const suggestions = fuzzySearch(query, lineageData);
-            
-            if (suggestions.length === 0) {
-                dropdown.style.display = 'none';
-                return;
-            }
-            
-            dropdown.innerHTML = suggestions.map(suggestion => `
-                <div class="suggestion-item" onclick="selectSuggestion('${suggestion.name}')">
-                    ${suggestion.name}
-                    <span class="suggestion-type type-${suggestion.type}">${suggestion.type}</span>
-                    <div style="font-size: 11px; color: #6c757d; margin-top: 2px;">${suggestion.description}</div>
-                </div>
-            `).join('');
-            
-            dropdown.style.display = 'block';
+        // 切换页面
+        function changePage(page) {
+            currentPage = page;
+            renderJobsList();
         }
 
-        // 选择建议项
-        function selectSuggestion(nodeName) {
-            document.getElementById('searchInput').value = nodeName;
-            document.getElementById('suggestionsDropdown').style.display = 'none';
-            searchLineage();
+        // 选择作业
+        function selectJob(jobName) {
+            currentSelectedJob = jobName;
+            renderJobsList();
+            renderBatchView(jobName);
         }
 
-        // 获取节点的完整上下游关系
-        function getFullLineage(nodeName) {
-            if (!lineageData[nodeName]) return null;
+        // 选择所有作业
+        function selectAllJobs() {
+            const allJobs = Object.keys(jobsData);
+            selectedJobs = new Set(allJobs);
+            renderBatchView(currentSelectedJob);
+        }
+
+        // 渲染批次视图
+        function renderBatchView(jobName) {
+            const batchContainer = document.getElementById('batchContainer');
+            const job = jobsData[jobName];
             
-            const node = lineageData[nodeName];
-            const upstream = [...node.upstream];
-            const downstream = [...node.downstream];
+            if (!job) return;
+
+            // 获取完整的上下游关系，包括复制的作业
+            const fullLineage = getFullLineageWithDuplicates(jobName);
+            
+            // 按类型分组
+            const batches = {};
+            
+            // 添加上游作业
+            fullLineage.upstream.forEach(upJob => {
+                const type = jobsData[upJob]?.type;
+                if (type) {
+                    if (!batches[type]) batches[type] = [];
+                    if (!batches[type].includes(upJob)) {
+                        batches[type].push(upJob);
+                    }
+                }
+            });
+            
+            // 添加目标作业
+            if (!batches[job.type]) batches[job.type] = [];
+            if (!batches[job.type].includes(jobName)) {
+                batches[job.type].push(jobName);
+            }
+            
+            // 添加下游作业
+            fullLineage.downstream.forEach(downJob => {
+                const type = jobsData[downJob]?.type;
+                if (type) {
+                    if (!batches[type]) batches[type] = [];
+                    if (!batches[type].includes(downJob)) {
+                        batches[type].push(downJob);
+                    }
+                }
+            });
+
+            // 转换为批次数组
+            const batchArray = Object.values(batches);
+            
+            // 渲染批次
+            batchContainer.innerHTML = batchArray.map((jobs, index) => {
+                const batchNumber = index + 1;
+                return `
+                    <div class="batch-card">
+                        <div class="batch-header">
+                            <div class="batch-title">
+                                <input type="checkbox" class="batch-checkbox" onchange="toggleBatchSelection(${index}, this.checked)">
+                                Batch ${batchNumber} (${jobs.length})
+                            </div>
+                        </div>
+                        <div class="nodes-container">
+                            ${jobs.map(job => {
+                                const jobInfo = jobsData[job];
+                                const customParams = Object.entries(jobInfo.params || {}).filter(([key]) => !['fileName', 'type'].includes(key));
+                                const availableParams = Object.keys(parameterTypes).filter(key => !(jobInfo.params && jobInfo.params[key]));
+                                
+                                return `
+                                    <div class="node-card">
+                                        <div class="node-header">
+                                            <div class="node-title">
+                                                <input type="checkbox" class="node-checkbox" data-job="${job}" onchange="toggleJobSelection('${job}', this.checked)" ${selectedJobs.has(job) ? 'checked' : ''}>
+                                                ${job}
+                                                <span style="font-weight: normal; color: #6c757d; font-size: 12px;">(${jobInfo.type})</span>
+                                            </div>
+                                            <div class="node-actions">
+                                                <span class="node-status ${jobInfo.status ? 'status-' + jobInfo.status : 'status-default'}">
+                                                    ${jobInfo.status ? jobInfo.status.toUpperCase() : 'STATUS'}
+                                                </span>
+                                                <button class="btn btn-secondary btn-xs" onclick="duplicateJob('${job}')">
+                                                    Duplicate
+                                                </button>
+                                                <button class="btn btn-danger btn-xs" onclick="removeJob('${job}')">
+                                                    Remove
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="node-params">
+                                            ${customParams.map(([key, value]) => `
+                                                <div class="param-item">
+                                                    <span class="param-label">${parameterTypes[key]?.label || key}:</span>
+                                                    <select class="config-select" onchange="updateJobParam('${job}', '${key}', this.value)">
+                                                        ${parameterTypes[key].values.map(opt => 
+                                                            `<option value="${opt}" ${opt === value ? 'selected' : ''}>${opt}</option>`
+                                                        ).join('')}
+                                                    </select>
+                                                    <button class="remove-param-btn" onclick="removeJobParam('${job}', '${key}')">×</button>
+                                                </div>
+                                            `).join('')}
+                                            
+                                            ${availableParams.length > 0 ? `
+                                            <div class="add-param-section">
+                                                <select class="param-type-select" id="param-select-${job}">
+                                                    <option value="">Add Parameter</option>
+                                                    ${availableParams.map(key => 
+                                                        `<option value="${key}">${parameterTypes[key].label}</option>`
+                                                    ).join('')}
+                                                </select>
+                                                <button class="add-param-btn" onclick="addJobParam('${job}')">Add</button>
+                                            </div>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 获取完整的上下游关系，包括复制的作业
+        function getFullLineageWithDuplicates(jobName) {
+            if (!jobsData[jobName]) return { upstream: [], downstream: [] };
+            
+            const job = jobsData[jobName];
+            const upstream = [...job.upstream];
+            const downstream = [...job.downstream];
             
             // 递归获取上游的上游
             function getAllUpstream(nodeName, visited = new Set()) {
                 if (visited.has(nodeName)) return;
                 visited.add(nodeName);
                 
-                const currentNode = lineageData[nodeName];
+                const currentNode = jobsData[nodeName];
                 if (!currentNode) return;
                 
                 currentNode.upstream.forEach(upNode => {
@@ -819,7 +852,7 @@
                 if (visited.has(nodeName)) return;
                 visited.add(nodeName);
                 
-                const currentNode = lineageData[nodeName];
+                const currentNode = jobsData[nodeName];
                 if (!currentNode) return;
                 
                 currentNode.downstream.forEach(downNode => {
@@ -830,402 +863,176 @@
                 });
             }
             
-            getAllUpstream(nodeName);
-            getAllDownstream(nodeName);
+            getAllUpstream(jobName);
+            getAllDownstream(jobName);
+            
+            // 添加复制的作业
+            if (duplicatedJobs[jobName]) {
+                duplicatedJobs[jobName].forEach(copiedJob => {
+                    if (!upstream.includes(copiedJob) && !downstream.includes(copiedJob)) {
+                        upstream.push(copiedJob);
+                    }
+                });
+            }
             
             return {
-                node: nodeName,
-                type: node.type,
-                description: node.description,
                 upstream: [...new Set(upstream)].sort(),
                 downstream: [...new Set(downstream)].sort()
             };
         }
 
-        function searchLineage() {
-            const searchTerm = document.getElementById('searchInput').value.trim();
-            const resultsContainer = document.getElementById('lineageResults');
-            const addStepBtn = document.getElementById('addStepBtn');
-
-            if (!searchTerm) {
-                alert('Please enter a node name to search');
-                return;
-            }
-
-            const fullLineage = getFullLineage(searchTerm);
-            
-            if (fullLineage) {
-                resultsContainer.innerHTML = `
-                    <div class="lineage-visualization">
-                        <div class="lineage-title">Lineage for: ${searchTerm}</div>
-                        <div class="lineage-flow">
-                            ${fullLineage.upstream.length > 0 ? `
-                                <div class="lineage-level">
-                                    <div class="level-label">Upstream (${fullLineage.upstream.length})</div>
-                                    <div class="level-nodes">
-                                        ${fullLineage.upstream.map(upNode => `
-                                            <div class="lineage-node" onclick="selectNode('${upNode}')">
-                                                ${upNode}
-                                                <span class="node-type type-${lineageData[upNode]?.type}">${lineageData[upNode]?.type}</span>
-                                            </div>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                            ` : ''}
-                            
-                            <div class="lineage-level">
-                                <div class="level-label">Target</div>
-                                <div class="level-nodes">
-                                    <div class="lineage-node target" onclick="selectNode('${searchTerm}')">
-                                        ${searchTerm}
-                                        <span class="node-type type-${fullLineage.type}">${fullLineage.type}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            ${fullLineage.downstream.length > 0 ? `
-                                <div class="lineage-level">
-                                    <div class="level-label">Downstream (${fullLineage.downstream.length})</div>
-                                    <div class="level-nodes">
-                                        ${fullLineage.downstream.map(downNode => `
-                                            <div class="lineage-node" onclick="selectNode('${downNode}')">
-                                                ${downNode}
-                                                <span class="node-type type-${lineageData[downNode]?.type}">${lineageData[downNode]?.type}</span>
-                                            </div>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                            ` : ''}
-                        </div>
-                    </div>
-                `;
-
-                addStepBtn.disabled = false;
-                currentBundle.selectedNode = searchTerm;
+        // 切换作业选择
+        function toggleJobSelection(jobName, checked) {
+            if (checked) {
+                selectedJobs.add(jobName);
             } else {
-                resultsContainer.innerHTML = `
-                    <div class="empty-state">
-                        <h3>Node Not Found</h3>
-                        <p>No lineage data found for "${searchTerm}"</p>
-                    </div>
-                `;
-                addStepBtn.disabled = true;
+                selectedJobs.delete(jobName);
             }
         }
 
-        function selectNode(nodeName) {
-            document.querySelectorAll('.lineage-node').forEach(node => {
-                node.classList.remove('selected');
+        // 切换批次选择
+        function toggleBatchSelection(batchIndex, checked) {
+            const batchContainer = document.getElementById('batchContainer');
+            const batch = batchContainer.children[batchIndex];
+            const checkboxes = batch.querySelectorAll('.node-checkbox');
+            
+            checkboxes.forEach(checkbox => {
+                const jobName = checkbox.dataset.job;
+                checkbox.checked = checked;
+                toggleJobSelection(jobName, checked);
             });
-            event.target.closest('.lineage-node').classList.add('selected');
-            currentBundle.selectedNode = nodeName;
-            document.getElementById('addStepBtn').disabled = false;
         }
 
-        function addStepFromSelection() {
-            if (!currentBundle.selectedNode) return;
+        // 复制作业
+        function duplicateJob(jobName) {
+            const jobInfo = jobsData[jobName];
             
-            const nodeInfo = lineageData[currentBundle.selectedNode];
-            const newStep = {
-                id: 'step_' + Date.now(),
-                nodes: [{
-                    id: 'node_' + Date.now(),
-                    nodeName: currentBundle.selectedNode,
-                    nodeType: nodeInfo.type,
-                    params: {
-                        fileName: currentBundle.selectedNode,
-                        type: nodeInfo.type
-                    },
-                    status: 'pending'
-                }]
+            // 生成唯一的新作业名
+            let counter = 1;
+            let newJobName;
+            do {
+                newJobName = `${jobName}_copy${counter}`;
+                counter++;
+            } while (jobsData[newJobName]);
+            
+            // 创建副本
+            jobsData[newJobName] = {
+                ...jobInfo,
+                params: jobInfo.params ? {...jobInfo.params} : undefined,
+                status: undefined // 重置状态
             };
-
-            currentBundle.steps.push(newStep);
-            updateEditorTitle();
-            renderSteps();
             
-            currentBundle.selectedNode = null;
-            document.getElementById('addStepBtn').disabled = true;
-            document.querySelectorAll('.lineage-node').forEach(node => {
-                node.classList.remove('selected');
-            });
-        }
-
-        function addNodeToStep(stepIndex) {
-            if (!currentBundle.selectedNode) {
-                alert('Please select a node from lineage first');
-                return;
+            // 记录复制关系
+            if (!duplicatedJobs[currentSelectedJob]) {
+                duplicatedJobs[currentSelectedJob] = [];
             }
+            duplicatedJobs[currentSelectedJob].push(newJobName);
             
-            const nodeInfo = lineageData[currentBundle.selectedNode];
-            const newNode = {
-                id: 'node_' + Date.now(),
-                nodeName: currentBundle.selectedNode,
-                nodeType: nodeInfo.type,
-                params: {
-                    fileName: currentBundle.selectedNode,
-                    type: nodeInfo.type
-                },
-                status: 'pending'
-            };
-            
-            currentBundle.steps[stepIndex].nodes.push(newNode);
-            renderSteps();
-            
-            currentBundle.selectedNode = null;
-            document.getElementById('addStepBtn').disabled = true;
+            // 立即重新渲染
+            renderBatchView(currentSelectedJob);
         }
 
-        function addParameter(stepIndex, nodeIndex) {
-            const selectElement = document.querySelector(`[data-step="${stepIndex}"][data-node="${nodeIndex}"] .param-type-select`);
+        // 移除作业
+        function removeJob(jobName) {
+            if (confirm(`Are you sure you want to remove job "${jobName}"?`)) {
+                delete jobsData[jobName];
+                selectedJobs.delete(jobName);
+                
+                // 从复制关系中移除
+                for (let key in duplicatedJobs) {
+                    duplicatedJobs[key] = duplicatedJobs[key].filter(job => job !== jobName);
+                }
+                
+                renderBatchView(currentSelectedJob);
+            }
+        }
+
+        // 添加作业参数
+        function addJobParam(jobName) {
+            const selectElement = document.getElementById(`param-select-${jobName}`);
             const paramType = selectElement.value;
             
             if (paramType && parameterTypes[paramType]) {
-                currentBundle.steps[stepIndex].nodes[nodeIndex].params[paramType] = parameterTypes[paramType].values[0];
-                renderSteps();
+                if (!jobsData[jobName].params) {
+                    jobsData[jobName].params = {};
+                }
+                jobsData[jobName].params[paramType] = parameterTypes[paramType].values[0];
+                renderBatchView(currentSelectedJob);
             }
         }
 
-        function removeParameter(stepIndex, nodeIndex, paramKey) {
-            delete currentBundle.steps[stepIndex].nodes[nodeIndex].params[paramKey];
-            renderSteps();
-        }
-
-        function updateNodeParam(stepIndex, nodeIndex, paramKey, value) {
-            currentBundle.steps[stepIndex].nodes[nodeIndex].params[paramKey] = value;
-        }
-
-        function duplicateNode(stepIndex, nodeIndex) {
-            const original = currentBundle.steps[stepIndex].nodes[nodeIndex];
-            const duplicate = JSON.parse(JSON.stringify(original));
-            duplicate.id = 'node_' + Date.now();
-            duplicate.nodeName = original.nodeName;
-            currentBundle.steps[stepIndex].nodes.splice(nodeIndex + 1, 0, duplicate);
-            renderSteps();
-        }
-
-        function removeNode(stepIndex, nodeIndex) {
-            if (currentBundle.steps[stepIndex].nodes.length > 1) {
-                currentBundle.steps[stepIndex].nodes.splice(nodeIndex, 1);
-                renderSteps();
-            } else {
-                alert('Cannot remove the only node in a step');
+        // 移除作业参数
+        function removeJobParam(jobName, paramKey) {
+            if (jobsData[jobName].params) {
+                delete jobsData[jobName].params[paramKey];
+                renderBatchView(currentSelectedJob);
             }
         }
 
-        function removeStep(stepIndex) {
-            currentBundle.steps.splice(stepIndex, 1);
-            updateEditorTitle();
-            renderSteps();
+        // 更新作业参数
+        function updateJobParam(jobName, paramKey, value) {
+            if (jobsData[jobName].params) {
+                jobsData[jobName].params[paramKey] = value;
+            }
         }
 
-        function runNode(stepIndex, nodeIndex) {
-            const node = currentBundle.steps[stepIndex].nodes[nodeIndex];
-            
-            // 更新状态为运行中
-            node.status = 'running';
-            renderSteps();
-            
-            // 模拟执行过程
-            setTimeout(() => {
-                // 随机成功或失败
-                node.status = Math.random() > 0.2 ? 'success' : 'failed';
-                renderSteps();
-                
-                // 显示执行结果
-                alert(`Node "${node.nodeName}" execution ${node.status === 'success' ? 'succeeded' : 'failed'}`);
-            }, 1500);
-        }
-
-        function runStep(stepIndex) {
-            const step = currentBundle.steps[stepIndex];
-            
-            // 更新所有节点状态为运行中
-            step.nodes.forEach(node => {
-                node.status = 'running';
-            });
-            renderSteps();
-            
-            // 模拟执行过程
-            let completedNodes = 0;
-            
-            step.nodes.forEach((node, nodeIndex) => {
-                setTimeout(() => {
-                    // 随机成功或失败
-                    node.status = Math.random() > 0.2 ? 'success' : 'failed';
-                    renderSteps();
-                    
-                    completedNodes++;
-                    
-                    // 当所有节点执行完成时显示结果
-                    if (completedNodes === step.nodes.length) {
-                        const allSuccess = step.nodes.every(n => n.status === 'success');
-                        alert(`Step ${stepIndex + 1} execution ${allSuccess ? 'succeeded' : 'completed with some failures'}`);
-                    }
-                }, 1000 + (nodeIndex * 500));
-            });
-        }
-
-        function runBundle() {
-            if (currentBundle.steps.length === 0) {
-                alert('Please add at least one step to run');
+        // 运行选中的作业
+        function runSelectedJobs() {
+            if (selectedJobs.size === 0) {
+                alert('Please select at least one job to run');
                 return;
             }
 
-            if (!confirm(`Run workflow "${currentBundle.name}"?`)) return;
-
-            // 重置所有节点状态
-            currentBundle.steps.forEach(step => {
-                step.nodes.forEach(node => {
-                    node.status = 'running';
-                });
-            });
-            renderSteps();
-
-            // 模拟执行过程
-            let completedSteps = 0;
-            
-            currentBundle.steps.forEach((step, stepIndex) => {
-                setTimeout(() => {
-                    // 执行当前step的所有节点
-                    let completedNodes = 0;
-                    
-                    step.nodes.forEach((node, nodeIndex) => {
-                        setTimeout(() => {
-                            // 随机成功或失败
-                            node.status = Math.random() > 0.2 ? 'success' : 'failed';
-                            renderSteps();
-                            
-                            completedNodes++;
-                            
-                            // 当step的所有节点执行完成时
-                            if (completedNodes === step.nodes.length) {
-                                completedSteps++;
-                                
-                                // 当所有step执行完成时显示结果
-                                if (completedSteps === currentBundle.steps.length) {
-                                    const allSuccess = currentBundle.steps.every(s => 
-                                        s.nodes.every(n => n.status === 'success')
-                                    );
-                                    
-                                    if (allSuccess) {
-                                        alert('✅ Workflow completed successfully!');
-                                    } else {
-                                        alert('⚠️ Workflow completed with some failures');
-                                    }
-                                }
-                            }
-                        }, 500 + (nodeIndex * 300));
-                    });
-                }, stepIndex * 2000);
-            });
-        }
-
-        function renderSteps() {
-            const container = document.getElementById('stepsContainer');
-            
-            if (currentBundle.steps.length === 0) {
-                container.innerHTML = '<div class="empty-state"><h3>No Steps Added</h3><p>Add steps from the lineage panel</p></div>';
-                return;
-            }
-
-            container.innerHTML = currentBundle.steps.map((step, stepIndex) => {
-                return `
-                <div class="step-card">
-                    <div class="step-header">
-                        <div class="step-title">Step ${stepIndex + 1}</div>
-                        <div class="step-actions">
-                            <button class="btn btn-success btn-sm" onclick="runStep(${stepIndex})">
-                                Run All
-                            </button>
-                            <button class="btn btn-danger btn-sm" onclick="removeStep(${stepIndex})">
-                                Remove Step
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <div class="nodes-container">
-                        ${step.nodes.map((node, nodeIndex) => {
-                            const customParams = Object.entries(node.params).filter(([key]) => !['fileName', 'type'].includes(key));
-                            const availableParams = Object.keys(parameterTypes).filter(key => !node.params[key]);
-                            
-                            return `
-                                <div class="node-card" data-step="${stepIndex}" data-node="${nodeIndex}">
-                                    <div class="node-header">
-                                        <div class="node-title">${node.nodeName} <span style="font-weight: normal; color: #6c757d; font-size: 12px;">(${node.params.type})</span></div>
-                                        <div class="node-actions">
-                                            <span class="node-status status-${node.status}">${node.status.toUpperCase()}</span>
-                                            <button class="btn btn-primary btn-xs" onclick="runNode(${stepIndex}, ${nodeIndex})">
-                                                Run
-                                            </button>
-                                            <button class="btn btn-secondary btn-xs" onclick="duplicateNode(${stepIndex}, ${nodeIndex})">
-                                                Duplicate
-                                            </button>
-                                            <button class="btn btn-danger btn-xs" onclick="removeNode(${stepIndex}, ${nodeIndex})">
-                                                Remove
-                                            </button>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="node-params">
-                                        ${customParams.map(([key, value]) => `
-                                            <div class="param-item">
-                                                <span class="param-label">${parameterTypes[key]?.label || key}:</span>
-                                                <select class="config-select" onchange="updateNodeParam(${stepIndex}, ${nodeIndex}, '${key}', this.value)">
-                                                    ${parameterTypes[key].values.map(opt => 
-                                                        `<option value="${opt}" ${opt === value ? 'selected' : ''}>${opt}</option>`
-                                                    ).join('')}
-                                                </select>
-                                                <button class="remove-param-btn" onclick="removeParameter(${stepIndex}, ${nodeIndex}, '${key}')">×</button>
-                                            </div>
-                                        `).join('')}
-                                        
-                                        ${availableParams.length > 0 ? `
-                                        <div class="add-param-section">
-                                            <select class="param-type-select">
-                                                <option value="">Add Parameter</option>
-                                                ${availableParams.map(key => 
-                                                    `<option value="${key}">${parameterTypes[key].label}</option>`
-                                                ).join('')}
-                                            </select>
-                                            <button class="add-param-btn" onclick="addParameter(${stepIndex}, ${nodeIndex})">Add</button>
-                                        </div>
-                                        ` : ''}
-                                    </div>
-                                </div>
-                            `;
-                        }).join('')}
-                        
-                        <div class="add-node-btn" onclick="addNodeToStep(${stepIndex})">
-                            + Add Node to this Step
-                        </div>
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            updateEditorTitle();
-            
-            // 搜索框事件监听
-            const searchInput = document.getElementById('searchInput');
-            searchInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') searchLineage();
-            });
-            
-            // 输入时显示搜索建议
-            searchInput.addEventListener('input', function() {
-                showSuggestions(this.value);
-            });
-            
-            // 点击页面其他地方时隐藏建议
-            document.addEventListener('click', function(e) {
-                if (!e.target.closest('.search-section')) {
-                    document.getElementById('suggestionsDropdown').style.display = 'none';
+            // 按批次分组（基于作业类型）
+            const batches = {};
+            selectedJobs.forEach(jobName => {
+                const type = jobsData[jobName]?.type;
+                if (type) {
+                    if (!batches[type]) batches[type] = [];
+                    batches[type].push(jobName);
                 }
             });
-        });
+
+            // 设置状态为运行中
+            selectedJobs.forEach(jobName => {
+                jobsData[jobName].status = 'running';
+            });
+            renderBatchView(currentSelectedJob);
+
+            // 按批次顺序执行
+            const batchTypes = Object.keys(batches);
+            let currentBatchIndex = 0;
+
+            function executeNextBatch() {
+                if (currentBatchIndex >= batchTypes.length) {
+                    alert('All batches completed execution');
+                    return;
+                }
+
+                const batchType = batchTypes[currentBatchIndex];
+                const batchJobs = batches[batchType];
+                
+                // 并行执行当前批次
+                let completed = 0;
+                batchJobs.forEach(jobName => {
+                    setTimeout(() => {
+                        jobsData[jobName].status = Math.random() > 0.2 ? 'success' : 'failed';
+                        renderBatchView(currentSelectedJob);
+                        
+                        completed++;
+                        if (completed === batchJobs.length) {
+                            currentBatchIndex++;
+                            executeNextBatch();
+                        }
+                    }, 1000 + Math.random() * 2000);
+                });
+            }
+
+            executeNextBatch();
+        }
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', initializePage);
     </script>
 </body>
 </html>
